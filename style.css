@@ -148,9 +148,9 @@ nav[aria-label="Main navigation"]{display:flex;align-items:center;gap:6px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:none;padding-bottom:env(safe-area-inset-bottom)}
 a,button,input,textarea,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-/* skip rendering of off-screen sections until they are near the viewport */
-section{content-visibility:auto;contain-intrinsic-size:auto 700px}
-.hero{content-visibility:visible}
+/* Skip content-visibility:auto — Safari/WebKit thrashes layout with unknown
+   intrinsic size (contain-intrinsic-size:auto) and that is the main cause
+   of Safari scroll jank on this page. */
 .navbar{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);padding-top:env(safe-area-inset-top)}
 .navbar .container{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
 .nav-links{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -161,13 +161,14 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 @media (hover:none){
   .btn:hover,.contact-cell:hover,.nav-links a:hover,.hero-social a:hover{background:inherit}
 }
-@media (prefers-reduced-motion:reduce){section{content-visibility:visible}}
 
 /* ===== touch-device optimizations (same as the blur page) ===== */
 .reveal,.navbar,.btn,.contact-cell,.proj{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}
 .reveal.visible{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}
-@media (hover:none){
-  /* a fixed, blurred header is expensive to repaint on iPhone while scrolling */
+/* Gate the no-blur navbar to real phones (touch + coarse pointer) —
+   hover:none alone also matches desktop touchscreens and would strip
+   the blur for a user who isn't actually on mobile Safari. */
+@media (hover:none) and (pointer:coarse){
   .navbar{background:rgba(10,28,48,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
   .nav-links{background:var(--navy-2)}
   .btn:hover,.contact-cell:hover,.nav-links a:hover,.hero-social a:hover,.btn-primary:hover,.btn-secondary:hover{background:inherit;border-color:inherit;color:inherit}
