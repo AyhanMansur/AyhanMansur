@@ -57,7 +57,18 @@
   const typeSpeed = isMobile ? 95 : 75,
     deleteSpeed = isMobile ? 48 : 38,
     pause = isMobile ? 1800 : 1600;
+  let heroVisible = true;
+  const heroEl = document.getElementById("hero");
+  if ("IntersectionObserver" in window && heroEl) {
+    new IntersectionObserver((es) => {
+      heroVisible = es[0].isIntersecting;
+    }).observe(heroEl);
+  }
   function typeEffect() {
+    if (!heroVisible) {
+      typingTimeout = setTimeout(typeEffect, 500);
+      return;
+    }
     const current = roles[roleIndex];
     if (isDeleting) {
       typingText.textContent = current.substring(0, charIndex - 1);
@@ -100,7 +111,10 @@
     const ro = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {
-          if (en.isIntersecting) en.target.classList.add("visible");
+          if (en.isIntersecting) {
+            en.target.classList.add("visible");
+            ro.unobserve(en.target);
+          }
         });
       },
       { threshold: 0.12, rootMargin: "0px 0px -20px 0px" },
@@ -265,7 +279,18 @@
   };
 
   const langToggle = document.getElementById("langToggle");
+  let faFontLoaded = false;
+  function loadFaFont() {
+    if (faFontLoaded) return;
+    faFontLoaded = true;
+    const l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href =
+      "https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap";
+    document.head.appendChild(l);
+  }
   function applyLanguage(lang) {
+    if (lang === "fa") loadFaFont();
     const dict = translations[lang] || translations.en;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
