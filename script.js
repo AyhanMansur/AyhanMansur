@@ -133,14 +133,14 @@
       "nav.skills": "Skills",
       "nav.projects": "Projects",
       "nav.contact": "Contact",
-      "hero.badge": "Developer Profile — Rev. 03",
+      "hero.badge": "Developer Profile",
       "hero.description":
         "I build practical software projects with Python and web technologies, from automation tools and terminal applications to responsive websites and AI-powered utilities.",
-      "hero.viewProjects": "View Projects",
-      "hero.hireMe": "Contact Me",
+      "hero.viewProjects": "View projects",
+      "hero.hireMe": "Hire me",
       "about.fig": "Fig. 01 — Profile",
       "about.title":
-        'Python &amp; Frontend Developer <span class="accent">Building Practical Tools</span>',
+        'Python &amp; Frontend Developer',
       "about.subtitle":
         "I build software tools, command-line applications, and responsive web interfaces, with Python as my strongest programming language.",
       "about.p1":
@@ -158,7 +158,7 @@
       "about.t3desc":
         "Test, refine, and keep learning through hands-on development.",
       "skills.fig": "Fig. 03 — Toolkit",
-      "skills.title": 'Skills &amp; <span class="accent">Technologies</span>',
+      "skills.title": 'Skills &amp; technologies',
       "skills.subtitle": "Technologies I use, practice, and continue to learn.",
       "skills.python": "Strong proficiency · Certificate",
       "skills.web": "Strong foundation in frontend structure and styling",
@@ -184,11 +184,11 @@
       "project.chat":
         "A chat application project. Explore the repository for its current implementation and features.",
       "projects.fig": "Fig. 04 — Repositories",
-      "projects.title": 'My <span class="accent">Projects</span>',
+      "projects.title": 'Projects',
       "projects.subtitle":
         "Tools and utilities I've built, from scanners to chat and web apps.",
       "contact.fig": "Fig. 05 — Contact",
-      "contact.title": 'Let\'s <span class="accent">Connect</span>',
+      "contact.title": 'Contact',
       "contact.subtitle": "Reach out via any of the channels below.",
       "contact.email": "Email",
       "footer.text":
@@ -201,14 +201,14 @@
       "nav.skills": "مهارت‌ها",
       "nav.projects": "پروژه‌ها",
       "nav.contact": "تماس",
-      "hero.badge": "پروفایل توسعه‌دهنده — نسخه ۰۳",
+      "hero.badge": "پروفایل توسعه‌دهنده",
       "hero.description":
         "با Python و فناوری‌های وب پروژه‌های کاربردی می‌سازم؛ از ابزارهای اتوماسیون و برنامه‌های ترمینالی تا وب‌سایت‌های واکنش‌گرا و ابزارهای مجهز به هوش مصنوعی.",
       "hero.viewProjects": "مشاهده پروژه‌ها",
       "hero.hireMe": "ارتباط با من",
       "about.fig": "شکل ۰۱ — پروفایل",
       "about.title":
-        'توسعه‌دهنده Python و فرانت‌اند <span class="accent">که ابزارهای کاربردی می‌سازد</span>',
+        'توسعه‌دهنده Python و فرانت‌اند',
       "about.subtitle":
         "ابزارهای نرم‌افزاری، برنامه‌های خط فرمان و رابط‌های وب واکنش‌گرا می‌سازم و زبان اصلی برنامه‌نویسی من Python است.",
       "about.p1":
@@ -224,7 +224,7 @@
       "about.t3title": "بهبود",
       "about.t3desc": "آزمایش، اصلاح و ادامهٔ یادگیری از طریق توسعهٔ عملی.",
       "skills.fig": "شکل ۰۳ — ابزارها",
-      "skills.title": 'مهارت‌ها و <span class="accent">فناوری‌ها</span>',
+      "skills.title": 'مهارت‌ها و فناوری‌ها',
       "skills.subtitle":
         "فناوری‌هایی که استفاده می‌کنم، تمرین می‌کنم و همچنان در حال یادگیری آن‌ها هستم.",
       "skills.python": "تسلط بالا · دارای گواهی پایتون",
@@ -251,10 +251,10 @@
       "project.chat":
         "پروژهٔ یک اپلیکیشن چت. برای مشاهدهٔ پیاده‌سازی و قابلیت‌های فعلی، مخزن آن را ببینید.",
       "projects.fig": "شکل ۰۴ — مخزن‌ها",
-      "projects.title": 'پروژه‌های <span class="accent">من</span>',
+      "projects.title": 'پروژه‌های من',
       "projects.subtitle": "ابزارهایی که ساختم، از اسکنر تا اپ‌های چت و وب.",
       "contact.fig": "شکل ۰۵ — تماس",
-      "contact.title": 'بیا <span class="accent">در ارتباط باشیم</span>',
+      "contact.title": 'در ارتباط باشیم',
       "contact.subtitle":
         "از هر کدوم از راه‌های زیر می‌تونی باهام در ارتباط باشی.",
       "contact.email": "ایمیل",
