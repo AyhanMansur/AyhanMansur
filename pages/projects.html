@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a1c30" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="google-site-verification" content="1WjCswR-TIQTldgAcU7cq_a2DlWhkwF0Eq2jowY_nGY" />
+<title>Projects | Ayhan Mansur</title>
+<meta name="description" content="Ayhan Mansur — Python developer and frontend developer building practical software tools, AI-assisted applications, automation scripts, and responsive web interfaces." />
+<link rel="icon" href="https://avatars.githubusercontent.com/u/190759746?v=4" />
+<link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/190759746?v=4" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="projects">
+<div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+<header class="navbar" role="banner">
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="Ayhan Mansur home">
+      <img class="logo-img" src="https://avatars.githubusercontent.com/u/190759746?v=4" alt="Ayhan Mansur logo" width="32" height="32" />
+      <span class="logo-text">Ayhan Mansur</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="/pages/skills.html" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="/pages/projects.html" aria-current="page" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="/pages/projects.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">FA</button>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<section id="projects" class="reg page-top" aria-label="Projects section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="fig-num" data-i18n="projects.fig">Fig. 04 — Repositories</span>
+      <h2 class="sec-title" data-i18n-html="projects.title">My <span class="accent">Projects</span></h2>
+      <p class="sec-desc" data-i18n="projects.subtitle">Tools and utilities I've built, from scanners to chat and web apps.</p>
+    </div>
+    <div class="proj-grid">
+      <article class="proj reveal">
+        <span class="proj-tag">AI · CLI Tool</span>
+        <h3>AyhanX-Agent</h3>
+        <p data-i18n="project.agent">An AI-powered terminal agent with streaming responses, multiple model-provider options, conversation history, and built-in tools for everyday terminal tasks. Developed primarily by me, with AI-assisted implementation of local-model support.</p>
+        <div class="proj-tech"><span>Python</span><span>Shell</span><span>AI APIs</span><span>CLI</span></div>
+        <div class="proj-links"><a href="https://github.com/AyhanMansur/AyhanX-Agent" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub</a></div>
+      </article>
+      <article class="proj reveal">
+        <span class="proj-tag">Panel Integration · Fork</span>
+        <h3>AyhanX-Direct</h3>
+        <p data-i18n="project.direct">A multi-panel configuration tool for 3x-ui, Pasarguard, and Marzban. Integrates my earlier scanner project with panel-management and configuration workflows. Based on pdnczone/3x-ui-pro-configs, with additional integration and modifications.</p>
+        <div class="proj-tech"><span>Python</span><span>Bash</span><span>3x-ui</span><span>Pasarguard</span><span>Marzban</span></div>
+        <div class="proj-links"><a href="https://github.com/AyhanMansur/AyhanX-Direct" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub</a></div>
+      </article>
+      <article class="proj reveal">
+        <span class="proj-tag">Python · Scanner</span>
+        <h3>AyhanX-Fredom-Scanner</h3>
+        <p data-i18n="project.scanner">A Python utility for scanning IP ranges and checking candidate endpoints, designed for practical use in Linux and Termux environments.</p>
+        <div class="proj-tech"><span>Python</span><span>IP scanning</span><span>Termux</span><span>Linux</span></div>
+        <div class="proj-links"><a href="https://github.com/AyhanMansur/AyhanX-Fredom-Scanner" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub</a> <a href="https://ayhanmansur.github.io/AyhanX-Fredom-Scanner/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Live Demo</a></div>
+      </article>
+      <article class="proj reveal">
+        <span class="proj-tag">Deployment</span>
+        <h3>3X-Ui-on-railway</h3>
+        <p data-i18n="project.railway">A project exploring deployment of a 3x-ui / Xray-core-based panel on Railway without managing a traditional VPS, using Docker and shell scripts.</p>
+        <div class="proj-tech"><span>Railway</span><span>Docker</span><span>Shell</span><span>Xray-core</span></div>
+        <div class="proj-links"><a href="https://github.com/AyhanMansur/3X-Ui-on-railway" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub</a> <a href="https://ayhanmansur.github.io/3X-Ui-on-railway/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Guide</a></div>
+      </article>
+      <article class="proj reveal">
+        <span class="proj-tag">Web · Shell Resources</span>
+        <h3>miror.ayhanmansur</h3>
+        <p data-i18n="project.mirror">A GitHub Pages website that organizes and presents shell-script resources collected from different public repositories, using HTML, CSS, and JavaScript.</p>
+        <div class="proj-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
+        <div class="proj-links">
+          <a href="https://github.com/AyhanMansur/miror.ayhanmansur" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub</a>
+          <a href="https://mirror.ayhandevlopper.kdns.fr/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Live Demo</a>
+        </div>
+      </article>
+      <article class="proj reveal">
+        <span class="proj-tag">Web Platform</span>
+        <h3>downwib</h3>
+        <p data-i18n="project.downwib">A web platform project for presenting software downloads across desktop and mobile operating systems.</p>
+        <div class="proj-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
+        <div class="proj-links">
+          <a href="https://github.com/AyhanMansur/downwib" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub</a>
+          <a href="https://ayhanmansur.github.io/downwib/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Live Demo</a>
+        </div>
+      </article>
+  </div>
+</div>
+</section>
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <p data-i18n-html="footer.text">&copy; 2026 Ayhan Mansur. Built with <span class="heart">&hearts;</span> and code.</p>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="script.js?v=5" defer></script>
+</body>
+</html>
