@@ -1,9 +1,8 @@
-
-<h1 align="center"> 🟢 Ayhan_Mansur@root:~$ </h1>
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?color=00FF41&size=24&center=true&vCenter=true&width=800&lines=Python+Developer;Docker+%26+Bash+Enthusiast;Learning+Front-End+Development;Building+%26+Sharing+Open-Source+Projects" alt="Python developer, Docker and Bash enthusiast, learning front-end development and building open-source projects" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ayhanmansur/ayhanmansur/main/profiles/default/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ayhanmansur/ayhanmansur/main/profiles/default/light.svg">
+  <img alt="GitAscii Profile" src="https://raw.githubusercontent.com/ayhanmansur/ayhanmansur/main/profiles/default/dark.svg" width="100%">
+</picture>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=AyhanMansur&color=blueviolet&style=flat-square" alt="AyhanMansur GitHub profile view counter" />
