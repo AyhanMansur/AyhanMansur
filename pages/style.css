@@ -2,6 +2,41 @@
    ORIGINAL STYLES — nothing removed or changed (reformatted one rule per line)
    iOS optimizations are appended in the @supports block at the very end.
    ===================================================================== */
+@font-face {
+  font-family:"Space Grotesk";
+  src:url("../fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
+  font-weight:300 700;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face {
+  font-family:"JetBrains Mono";
+  src:url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face {
+  font-family:"JetBrains Mono";
+  src:url("../fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face {
+  font-family:"JetBrains Mono";
+  src:url("../fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Vazirmatn";
+  src:url("../fonts/Vazirmatn%5Bwght%5D.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
 :root{--navy:#0a1c30;--navy-2:#0d2440;--panel:#0f2947;--grid:rgba(125,211,252,0.07);--grid-strong:rgba(125,211,252,0.16);--ink:#eaf4fb;--ink-dim:#8fb3d1;--ink-faint:#4d6f8f;--cyan:#7dd3fc;--cyan-bright:#c3ecff;--amber:#f4a261;--disp:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--mono-fa:'Vazirmatn',Tahoma,sans-serif;--nav-h:64px;--pad:24px;--max:1040px}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);height:100%;width:100%;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
