@@ -1,3 +1,53 @@
+
+/* ================================
+   SPACE GROTESK — Variable
+================================ */
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ================================
+   JETBRAINS MONO
+================================ */
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/fonts/JetBrainsMono-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ================================
+   VAZIRMATN — Variable
+================================ */
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("/fonts/Vazirmatn[wght].woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root{
   --navy:#0a1c30;--navy-2:#0d2440;--panel:#0f2947;
   --grid:rgba(125,211,252,0.07);--grid-strong:rgba(125,211,252,0.16);
