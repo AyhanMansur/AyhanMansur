@@ -197,6 +197,8 @@
         "A GitHub Pages website that organizes and presents shell-script resources collected from different public repositories, using HTML, CSS, and JavaScript.",
       "project.downwib":
         "A web platform project for presenting software downloads across desktop and mobile operating systems.",
+      "project.aura":
+        "A Persian, responsive freelancer finance dashboard for tracking income, expenses, clients, projects, transactions, and monthly reports, with Jalali calendar support and server synchronization.",
       "project.chat":
         "A chat application project. Explore the repository for its current implementation and features.",
       "projects.fig": "Fig. 04 — Repositories",
@@ -265,6 +267,8 @@
         "وب‌سایتی مبتنی بر GitHub Pages برای مرتب‌سازی و نمایش منابع اسکریپت‌های Shell که از مخزن‌های عمومی مختلف گردآوری شده‌اند؛ ساخته‌شده با HTML، CSS و JavaScript.",
       "project.downwib":
         "پروژه‌ای تحت وب برای نمایش و ارائهٔ دانلود نرم‌افزارها در سیستم‌عامل‌های دسکتاپ و موبایل.",
+      "project.aura":
+        "داشبورد مالی فارسی و واکنش‌گرا برای فریلنسرها جهت ثبت درآمد، هزینه، مشتری، پروژه، تراکنش و گزارش‌های ماهانه با تقویم جلالی و همگام‌سازی روی سرور.",
       "project.chat":
         "پروژهٔ یک اپلیکیشن چت. برای مشاهدهٔ پیاده‌سازی و قابلیت‌های فعلی، مخزن آن را ببینید.",
       "projects.fig": "شکل ۰۴ — مخزن‌ها",

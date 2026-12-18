@@ -181,6 +181,9 @@
       "skills.docker": "Used in project setup and deployment workflows",
       "skills.linux": "Basic hands-on experience, including Kali Linux on WSL",
       "skills.git": "Version control and publishing open-source projects",
+      "live.fig": "Fig. 02 — Live Activity",
+      "live.title": 'Live <span class="accent">Activity</span>',
+      "live.subtitle": "Everything I'm building, sharing, and exploring — in one place.",
       "skills.ai":
         "Use AI tools for research, iteration, and selected implementation tasks",
       "project.agent":
@@ -195,6 +198,8 @@
         "A GitHub Pages website that organizes and presents shell-script resources collected from different public repositories, using HTML, CSS, and JavaScript.",
       "project.downwib":
         "A web platform project for presenting software downloads across desktop and mobile operating systems.",
+      "project.aura":
+        "A Persian, responsive freelancer finance dashboard for tracking income, expenses, clients, projects, transactions, and monthly reports, with Jalali calendar support and server synchronization.",
       "project.chat":
         "A chat application project. Explore the repository for its current implementation and features.",
       "projects.fig": "Fig. 04 — Repositories",
@@ -248,6 +253,9 @@
       "skills.docker": "استفاده در راه‌اندازی و استقرار پروژه‌ها",
       "skills.linux": "تجربهٔ عملی پایه، از جمله Kali Linux روی WSL",
       "skills.git": "کنترل نسخه و انتشار پروژه‌های متن‌باز",
+      "live.fig": "شکل ۰۲ — فعالیت زنده",
+      "live.title": 'فعالیت <span class="accent">زنده</span>',
+      "live.subtitle": "همه‌ی چیزهایی که می‌سازم، به اشتراک می‌گذارم و کشف می‌کنم — در یک مکان.",
       "skills.ai":
         "استفاده از ابزارهای هوش مصنوعی برای تحقیق، بهبود و بخشی از پیاده‌سازی‌ها",
       "project.agent":
@@ -262,6 +270,8 @@
         "وب‌سایتی مبتنی بر GitHub Pages برای مرتب‌سازی و نمایش منابع اسکریپت‌های Shell که از مخزن‌های عمومی مختلف گردآوری شده‌اند؛ ساخته‌شده با HTML، CSS و JavaScript.",
       "project.downwib":
         "پروژه‌ای تحت وب برای نمایش و ارائهٔ دانلود نرم‌افزارها در سیستم‌عامل‌های دسکتاپ و موبایل.",
+      "project.aura":
+        "داشبورد مالی فارسی و واکنش‌گرا برای فریلنسرها جهت ثبت درآمد، هزینه، مشتری، پروژه، تراکنش و گزارش‌های ماهانه با تقویم جلالی و همگام‌سازی روی سرور.",
       "project.chat":
         "پروژهٔ یک اپلیکیشن چت. برای مشاهدهٔ پیاده‌سازی و قابلیت‌های فعلی، مخزن آن را ببینید.",
       "projects.fig": "شکل ۰۴ — مخزن‌ها",

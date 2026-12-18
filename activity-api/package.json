@@ -1,0 +1,15 @@
+{
+  "name": "ayhanx-activity-api",
+  "version": "1.0.0",
+  "description": "Zero-dependency API that powers the AyhanX Live Activity section (GitHub, Telegram, Instagram, X).",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "telegram:webhook": "node scripts/set-telegram-webhook.js",
+    "telegram:webhook:info": "node scripts/set-telegram-webhook.js --info"
+  },
+  "engines": { "node": ">=18.17" },
+  "license": "MIT"
+}

@@ -37,6 +37,8 @@ I like modern, minimal designs with clean layouts and simple, intuitive interfac
 
 📂 Repositories: [Explore my open-source projects on GitHub](https://github.com/AyhanMansur?tab=repositories)
 
+🔴 **Live Activity** — see [`ACTIVITY.md`](ACTIVITY.md) for GitHub (live) + Telegram/Instagram/X (pending configuration) integration guide.
+
 ---
 
 ### 🧠 `[ 3 ] // ABOUT_ME — What I Build & Learn`
