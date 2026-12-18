@@ -150,6 +150,9 @@ nav[aria-label="Main navigation"]{display:flex;align-items:center;gap:6px}
 .proj-tech span{font-size:.65rem;color:var(--ink-dim);border:1px solid var(--grid-strong);padding:3px 9px}
 .proj-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 @media (min-width:720px){.proj-grid{grid-template-columns:1fr 1fr}}
+.proj-img{margin:0 0 16px;background:var(--panel);border:1px solid var(--grid-strong);aspect-ratio:2/1;overflow:hidden}
+.proj-img[hidden],.proj-img.failed{display:none}
+.proj-img img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--grid-strong);border:1px solid var(--grid-strong);max-width:680px}

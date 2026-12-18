@@ -1057,24 +1057,3 @@ section {
   object-fit: cover
 }
 
-.proj-toggle {
-  margin-top: 18px;
-  font-family: inherit;
-  font-size: .72rem;
-  color: var(--cyan);
-  background: transparent;
-  border: 1px solid var(--grid-strong);
-  padding: 8px 14px;
-  cursor: pointer;
-  letter-spacing: .04em
-}
-
-.proj-toggle:hover,
-.proj-toggle:focus-visible {
-  border-color: var(--cyan);
-  color: var(--cyan-bright)
-}
-
-.proj-toggle[aria-pressed="false"] {
-  color: var(--ink-dim)
-}
