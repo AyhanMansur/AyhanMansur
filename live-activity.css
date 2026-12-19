@@ -19,7 +19,6 @@
 
 /* platform cards */
 .la-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 44px }
-.la-grid-gh { max-width: 560px } /* single card: don't stretch full-width on desktop */
 .la-card { --accent: var(--cyan); position: relative; display: flex; flex-direction: column; border: 1px solid var(--grid-strong); background: rgba(15, 41, 71, .35); padding: 18px 18px 16px; min-width: 0; transition: border-color .2s, background .2s }
 .la-card:hover, .la-card:focus-within { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: rgba(15, 41, 71, .55) }
 .la-card::before, .la-card::after { content: ""; position: absolute; width: 10px; height: 10px; border: 1px solid var(--accent); opacity: .6 }
