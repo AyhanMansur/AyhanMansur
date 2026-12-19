@@ -1,4 +1,0 @@
-.env
-node_modules/
-data/*.json
-!data/instagram-manual.example.json

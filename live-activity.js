@@ -11,8 +11,8 @@
   const GH_USER = root.dataset.githubUser || "AyhanMansur";
   const REFRESH_MS = 5 * 60 * 1000;
   const COOLDOWN_MS = 20 * 1000;
-  const PLATFORMS = ["github", "telegram", "x", "instagram"];
-  const NAMES = { github: "GitHub", telegram: "Telegram", x: "X", instagram: "Instagram" };
+  const PLATFORMS = ["github"];
+  const NAMES = { github: "GitHub" };
 
   const ICONS = {
     github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.41-2.7 5.38-5.27 5.67.42.36.78 1.07.78 2.16v3.2c0 .3.21.66.79.55A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>',
@@ -38,6 +38,8 @@
       commits: (n) => `${n} commit${n === 1 ? "" : "s"}`,
       pulse: (n) => `${n} public action${n === 1 ? "" : "s"} in the last 14 days`,
       pulseNone: "No public actions in the last 14 days",
+      contrib: (n) => `${n} public action${n === 1 ? "" : "s"} in the last year`,
+      contribNone: "No public actions in the last year",
       openPost: "Open post", openMessage: "Open on Telegram", openChannel: "Open channel", openProfile: "Open profile",
       curated: "curated", cachedChip: "cached", mediaAlt: "Attached media preview",
       offTitle: "Not connected yet", offBody: "This feed isn't set up on my site yet. You can follow it directly.",
@@ -62,6 +64,8 @@
       commits: (n) => `${n} کامیت`,
       pulse: (n) => `${n} فعالیت عمومی در ۱۴ روز گذشته`,
       pulseNone: "فعالیت عمومی در ۱۴ روز گذشته نبوده",
+      contrib: (n) => `${n} فعالیت عمومی در یک سال گذشته`,
+      contribNone: "فعالیت عمومی در یک سال گذشته نبوده",
       openPost: "باز کردن پست", openMessage: "باز کردن در تلگرام", openChannel: "باز کردن کانال", openProfile: "باز کردن پروفایل",
       curated: "دستی", cachedChip: "ذخیره‌شده", mediaAlt: "پیش‌نمایش رسانه",
       offTitle: "هنوز متصل نشده", offBody: "این فید هنوز در سایت من راه‌اندازی نشده است. می‌توانید مستقیم دنبالش کنید.",
@@ -169,16 +173,43 @@
     if (!xScript) { xScript = document.createElement("script"); xScript.async = true; xScript.src = "https://platform.twitter.com/widgets.js"; document.head.append(xScript); }
   }
 
-  function bars(days) {
-    const max = Math.max(1, ...days);
-    return h("div", { class: "la-bars", role: "img", "aria-label": days.reduce((a, b) => a + b, 0) ? t("pulse", days.reduce((a, b) => a + b, 0)) : t("pulseNone") },
-      days.map((v) => { const lvl = v === 0 ? 0 : Math.min(3, Math.ceil((v / max) * 3)); return h("i", { "data-v": String(lvl), style: `height:${v === 0 ? 2 : 6 + Math.round((v / max) * 28)}px` }); }));
+  /** GitHub-style contribution grid: 53 columns × 7 rows, oldest → newest left→right. */
+  function contribGrid(weeks) {
+    const total = weeks.reduce((a, w) => a + w.reduce((s, v) => s + v, 0), 0);
+    const max = Math.max(1, ...weeks.flat());
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const grid = h("div", { class: "la-grid-contrib", role: "img", "aria-label": total ? t("contrib", total) : t("contribNone") });
+    const labels = h("div", { class: "la-contrib-months" });
+    let lastLabel = "";
+    weeks.forEach((col, wi) => {
+      const cells = h("div", { class: "la-contrib-col" });
+      col.forEach((v, di) => {
+        const lvl = v === 0 ? 0 : Math.min(4, Math.ceil((v / max) * 4));
+        const cell = h("i", { class: "lv" + lvl, title: v + " · " + di + " days ago" });
+        cells.append(cell);
+      });
+      grid.append(cells);
+      // Month label under first column of each new month
+      const colDate = new Date(Date.now() - (weeks.length - 1 - wi) * 7 * 864e5);
+      const m = MONTHS[colDate.getMonth()];
+      if (m !== lastLabel) {
+        const idx = labels.querySelectorAll("span").length;
+        labels.append(h("span", { class: "la-contrib-m", style: `margin-left:${idx === 0 ? 0 : 5 * 13}px`, text: m }));
+        lastLabel = m;
+      }
+    });
+    return h("div", { class: "la-contrib" },
+      h("div", { class: "la-contrib-head" },
+        labels,
+        h("div", { class: "la-contrib-legend" }, h("span", { text: "Less" }), [0,1,2,3,4].map((i) => h("i", { class: "lv" + i })), h("span", { text: "More" }))),
+      grid,
+      h("div", { class: "la-pulse-label", text: total ? t("contrib", total) : t("contribNone") }));
   }
 
   function renderGithub(p) {
     const c = p.items.find((i) => i.kind === "commit") || p.items[0];
     const m = c.meta || {};
-    const act = p.meta && p.meta.activity;
+    const act = p.meta && toWeeks(p.meta);
     const avatar = asset(p.meta && p.meta.avatar);
     return h("div", { class: "la-body-inner", style: "display:flex;flex-direction:column;gap:12px;flex:1" },
       h("div", { class: "la-commit" },
@@ -191,7 +222,7 @@
         m.branch ? h("span", { class: "la-tag" }, m.branch) : null,
         m.sha ? link(c.url, "la-tag", m.sha) : null,
         m.commitCount > 1 ? h("span", { class: "la-tag" }, t("commits", m.commitCount)) : null),
-      act ? h("div", { class: "la-pulse" }, bars(act.days), h("div", { class: "la-pulse-label", text: act.total ? t("pulse", act.total) : t("pulseNone") })) : null);
+      act ? contribGrid(act.weeks) : null);
   }
 
   function postBody(it, key) {
@@ -280,7 +311,7 @@
     let s, msg;
     if (state.loading && !state.data) { s = "busy"; msg = t("refreshing"); }
     else if (!state.data) { s = "off"; msg = t("waiting"); }
-    else if (ok > 0 && !state.apiDown) { s = stale ? "stale" : "live"; msg = `${t("live")} · ${ok}/${PLATFORMS.length} ${t("sources")} · ${t("updated")} ${rel(new Date(state.fetchedAt).toISOString())}`; }
+    else if (ok > 0 && !state.apiDown) { s = stale ? "stale" : "live"; msg = `${t("live")} · ${t("updated")} ${rel(new Date(state.fetchedAt).toISOString())}`; }
     else if (state.apiDown && API) { s = state.everOk ? "stale" : "off"; msg = state.everOk ? `${t("offline")} · ${t("cached")}` : t("offline"); }
     else { s = "off"; msg = t("waiting"); }
     dot.dataset.state = s; txt.textContent = msg;
@@ -295,30 +326,67 @@
     const res = await fetch(`https://api.github.com/users/${encodeURIComponent(GH_USER)}/events/public?per_page=100`, { headers: { Accept: "application/vnd.github+json" } });
     if (!res.ok) { const e = new Error("github"); e.reason = res.status === 403 || res.status === 429 ? "rate_limited" : "upstream"; throw e; }
     const events = await res.json();
-    const DAY = 864e5, today = Math.floor(Date.now() / DAY), days = new Array(14).fill(0), items = [];
+    const DAY = 864e5, NOW = Date.now(), WEEK = 7 * DAY;
+    // 53 weekly buckets, oldest → newest
+    const weeks = Array.from({ length: 53 }, () => new Array(7).fill(0));
+    const items = [];
     let avatar = null;
     for (const ev of events) {
       const ts = Date.parse(ev.created_at); if (!ts || !ev.repo) continue;
       avatar = avatar || (ev.actor && ev.actor.avatar_url);
       if (ev.type !== "PushEvent") continue;
       const p = ev.payload || {}, cs = p.commits || [], last = cs[cs.length - 1], sha = (last && last.sha) || p.head; if (!sha) continue;
-      const n = Number(p.size) || cs.length || 1, idx = today - Math.floor(ts / DAY);
-      if (idx >= 0 && idx < 14) days[13 - idx] += n;
+      const n = Number(p.size) || cs.length || 1;
+      const wi = Math.floor((NOW - ts) / WEEK);
+      if (wi >= 0 && wi < 53) {
+        const di = 6 - ((Math.floor((NOW - ts) / DAY) - wi * 7) % 7);
+        weeks[49 - wi][Math.max(0, Math.min(6, di))] += n;
+      }
       if (items.length < 8) items.push({ id: "gh-" + ev.id, platform: "github", kind: "commit", text: last ? String(last.message).split("\n")[0].slice(0, 200) : "", url: `https://github.com/${ev.repo.name}/commit/${sha}`, date: new Date(ts).toISOString(), meta: { repo: ev.repo.name, repoUrl: "https://github.com/" + ev.repo.name, branch: String(p.ref || "").replace(/^refs\/heads\//, "") || null, sha: sha.slice(0, 7), commitCount: n } });
     }
-    const v = { status: items.length ? "ok" : "empty", profileUrl: "https://github.com/" + GH_USER, items, meta: { avatar: avatar ? avatar + (avatar.includes("?") ? "&" : "?") + "s=96" : null, activity: { days, total: days.reduce((a, b) => a + b, 0) } } };
+    const total = weeks.flat().reduce((a, b) => a + b, 0);
+    const v = { status: items.length ? "ok" : "empty", profileUrl: "https://github.com/" + GH_USER, items, meta: { avatar: avatar ? avatar + (avatar.includes("?") ? "&" : "?") + "s=96" : null, activity: { weeks, total } } };
     try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), v })); } catch (e) { /* ignore */ }
     return v;
+  }
+
+  /** Normalise GitHub activity meta from either source (API or direct) into 53×7 weeks. */
+  function toWeeks(meta) {
+    if (!meta) return null;
+    const act = meta.activity;
+    if (act && Array.isArray(act.weeks) && act.weeks.length === 53) {
+      return { weeks: act.weeks, total: act.total || act.weeks.flat().reduce((a, b) => a + b, 0) };
+    }
+    // Old API shape: 14 days → pad into 53 weeks (most days will be zero)
+    if (act && Array.isArray(act.days)) {
+      const weeks = Array.from({ length: 53 }, () => new Array(7).fill(0));
+      const days = act.days; // oldest first, 14 entries
+      const DAY = 864e5, NOW = Date.now(), WEEK = 7 * DAY;
+      for (let i = 0; i < days.length; i++) {
+        const idx = days.length - 1 - i; // 0 = today
+        const wi = Math.floor(idx / 7);
+        if (wi >= 0 && wi < 53) {
+          const di = 6 - (idx % 7);
+          weeks[52 - wi][Math.max(0, Math.min(6, di))] += days[i] || 0;
+        }
+      }
+      return { weeks, total: days.reduce((a, b) => a + b, 0) };
+    }
+    return null;
   }
 
   async function fetchData() {
     if (API) {
       const res = await fetch(API + "/api/activity", { headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error("http " + res.status);
-      return res.json();
+      const data = await res.json();
+      // GitHub-only mode: strip non-GitHub platforms and filter timeline
+      const gh = data.platforms && data.platforms.github;
+      const timeline = (data.timeline || []).filter((i) => i.platform === "github");
+      return { platforms: { github: gh || { status: "error", items: [] } }, timeline };
     }
-    // No API configured: GitHub straight from its public API, everything else honestly "not connected".
-    const platforms = { telegram: { status: "not_configured", items: [] }, x: { status: "not_configured", items: [] }, instagram: { status: "not_configured", items: [] } };
+    // No API configured: GitHub straight from its public API.
+    const platforms = {};
     try { platforms.github = await githubDirect(); } catch (e) { platforms.github = { status: "error", reason: e.reason, items: [] }; }
     const timeline = platforms.github.status === "ok" ? platforms.github.items : [];
     return { platforms, timeline };
@@ -334,7 +402,7 @@
       state.apiDown = true;
       if (!state.data) {
         // The API is unreachable on first load: still try GitHub directly so the section is not empty.
-        const platforms = { telegram: { status: "error", items: [] }, x: { status: "error", items: [] }, instagram: { status: "error", items: [] } };
+        const platforms = {};
         try { platforms.github = await githubDirect(); } catch (err) { platforms.github = { status: "error", reason: err.reason, items: [] }; }
         state.data = { platforms, timeline: platforms.github.status === "ok" ? platforms.github.items : [] };
         state.fetchedAt = Date.now();
@@ -368,8 +436,6 @@
     setInterval(() => { if (document.hidden) return; tickTimes(); if (Date.now() - lastLoad >= REFRESH_MS) { lastLoad = Date.now(); load(); } }, 60 * 1000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastLoad >= REFRESH_MS) { lastLoad = Date.now(); load(); } });
   }
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start2(); } }, { rootMargin: "500px 0px" });
-    io.observe(root);
-  } else (window.requestIdleCallback || setTimeout)(start2, 1500);
+  // Section is at the top of the page: load immediately.
+  start2();
 })();

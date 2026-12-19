@@ -54,13 +54,48 @@ a.la-tag:hover { border-color: var(--accent); color: var(--accent) }
 .la-avatar { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--cyan); object-fit: cover; flex-shrink: 0; background: var(--panel) }
 .la-repo { font-family: var(--disp); font-weight: 700; font-size: .95rem; color: var(--ink); text-decoration: none; overflow-wrap: anywhere }
 .la-repo:hover { color: var(--accent) }
-.la-pulse { margin-top: auto }
-.la-bars { display: flex; align-items: flex-end; gap: 3px; height: 34px }
-.la-bars i { flex: 1; min-height: 2px; background: color-mix(in srgb, var(--accent) 22%, transparent); transition: height .4s }
-.la-bars i[data-v="1"] { background: color-mix(in srgb, var(--accent) 45%, transparent) }
-.la-bars i[data-v="2"] { background: color-mix(in srgb, var(--accent) 70%, transparent) }
-.la-bars i[data-v="3"] { background: var(--accent) }
-.la-pulse-label { margin-top: 6px; font-size: .66rem; color: var(--ink-faint) }
+.la-pulse { margin-top: auto; width: 100% }
+.la-pulse-label { margin-top: 8px; font-size: .66rem; color: var(--ink-faint) }
+
+/* github-style contribution grid (53 weeks) */
+.la-contrib { margin-top: auto; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch }
+.la-contrib-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; font-size: .58rem; color: var(--ink-faint) }
+.la-contrib-months { display: flex; gap: 0 }
+.la-contrib-m { display: inline-block; width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: .06em; text-transform: uppercase }
+.la-contrib-legend { display: flex; align-items: center; gap: 4px; flex-shrink: 0 }
+.la-contrib-legend i { display: inline-block; width: 11px; height: 11px; border: 1px solid var(--grid-strong); background: rgba(15,41,71,.55) }
+.la-grid-contrib {
+  display: flex;
+  gap: 3px;
+  direction: ltr; /* keep grid LTR even in RTL so time flows left→right like GitHub */
+}
+.la-contrib-col { display: flex; flex-direction: column; gap: 3px }
+.la-contrib-col i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  border: 1px solid rgba(125, 211, 252, .1);
+  border-radius: 2px;
+  background: rgba(15, 41, 71, .55);
+  transition: transform .15s;
+}
+.la-contrib-col i:hover { transform: scale(1.18) }
+/* 5 intensity levels */
+.la-contrib-col i.lv0 { background: rgba(15, 41, 71, .55) }
+.la-contrib-col i.lv1 { background: rgba(125, 211, 252, .22); border-color: rgba(125, 211, 252, .25) }
+.la-contrib-col i.lv2 { background: rgba(125, 211, 252, .45); border-color: rgba(125, 211, 252, .4) }
+.la-contrib-col i.lv3 { background: rgba(125, 211, 252, .72); border-color: rgba(125, 211, 252, .65) }
+.la-contrib-col i.lv4 { background: var(--cyan); border-color: var(--cyan-bright); box-shadow: 0 0 6px rgba(125, 211, 252, .35) }
+.la-contrib-legend i.lv0 { background: rgba(15, 41, 71, .55) }
+.la-contrib-legend i.lv1 { background: rgba(125, 211, 252, .22) }
+.la-contrib-legend i.lv2 { background: rgba(125, 211, 252, .45) }
+.la-contrib-legend i.lv3 { background: rgba(125, 211, 252, .72) }
+.la-contrib-legend i.lv4 { background: var(--cyan) }
+@media (max-width: 420px) {
+  .la-contrib-col i { width: 9px; height: 9px }
+  .la-contrib-legend i { width: 9px; height: 9px }
+}
 
 /* instagram */
 .la-ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px }
