@@ -19,16 +19,13 @@
 
 /* platform cards */
 .la-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 44px }
-@media (min-width: 760px) { .la-grid { grid-template-columns: 1fr 1fr } }
+.la-grid-gh { max-width: 560px } /* single card: don't stretch full-width on desktop */
 .la-card { --accent: var(--cyan); position: relative; display: flex; flex-direction: column; border: 1px solid var(--grid-strong); background: rgba(15, 41, 71, .35); padding: 18px 18px 16px; min-width: 0; transition: border-color .2s, background .2s }
 .la-card:hover, .la-card:focus-within { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: rgba(15, 41, 71, .55) }
 .la-card::before, .la-card::after { content: ""; position: absolute; width: 10px; height: 10px; border: 1px solid var(--accent); opacity: .6 }
 .la-card::before { top: -1px; inset-inline-start: -1px; border-inline-end: none; border-bottom: none }
 .la-card::after { bottom: -1px; inset-inline-end: -1px; border-inline-start: none; border-top: none }
 .la-card[data-platform="github"] { --accent: var(--gh) }
-.la-card[data-platform="telegram"] { --accent: var(--tg) }
-.la-card[data-platform="x"] { --accent: var(--xx) }
-.la-card[data-platform="instagram"] { --accent: var(--ig) }
 .la-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px }
 .la-ico { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); flex-shrink: 0 }
 .la-ico svg { width: 17px; height: 17px }
@@ -97,14 +94,6 @@ a.la-tag:hover { border-color: var(--accent); color: var(--accent) }
   .la-contrib-legend i { width: 9px; height: 9px }
 }
 
-/* instagram */
-.la-ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px }
-.la-ig-cell { position: relative; display: block; aspect-ratio: 1; background: var(--panel); border: 1px solid var(--grid-strong); overflow: hidden }
-.la-ig-cell img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s }
-.la-ig-cell:hover img, .la-ig-cell:focus-visible img { transform: scale(1.05) }
-.la-ig-cell .la-ig-date { position: absolute; inset-inline: 0; bottom: 0; padding: 14px 6px 4px; font-size: .58rem; color: #fff; background: linear-gradient(transparent, rgba(5, 14, 26, .85)); opacity: 0; transition: opacity .2s }
-.la-ig-cell:hover .la-ig-date, .la-ig-cell:focus-visible .la-ig-date { opacity: 1 }
-.la-ig-ph { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--ink-faint) }
 
 /* notices (empty / error / not connected) */
 .la-note { display: flex; flex-direction: column; gap: 8px; justify-content: center; flex: 1; padding: 6px 0 }
@@ -139,9 +128,6 @@ a.la-tag:hover { border-color: var(--accent); color: var(--accent) }
 .la-item::before { content: ""; position: absolute; inset-inline-start: -25px; top: 22px; width: 9px; height: 9px; background: var(--navy); border: 1.5px solid var(--accent) }
 .la-item:hover, .la-item:focus-within { border-color: var(--grid-strong); background: rgba(125, 211, 252, .04) }
 .la-item[data-platform="github"] { --accent: var(--gh) }
-.la-item[data-platform="telegram"] { --accent: var(--tg) }
-.la-item[data-platform="x"] { --accent: var(--xx) }
-.la-item[data-platform="instagram"] { --accent: var(--ig) }
 .la-item-ico { color: var(--accent); flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px }
 .la-item-ico svg { width: 100%; height: 100% }
 .la-item-main { flex: 1; min-width: 0 }
