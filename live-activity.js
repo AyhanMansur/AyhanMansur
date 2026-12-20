@@ -127,7 +127,6 @@
   }
   function tickTimes() {
     root.querySelectorAll("time[data-ts]").forEach((el) => { el.textContent = rel(el.dataset.ts); });
-    renderStatus();
   }
 
   // ───────────── item text per kind ─────────────
@@ -299,25 +298,7 @@
     moreWrap.replaceChildren(rows.length > 8 ? h("button", { type: "button", class: "la-btn la-more", "aria-expanded": String(state.expanded), onclick: () => { state.expanded = !state.expanded; renderTimeline(); } }, state.expanded ? t("less") : t("more")) : null);
   }
 
-  // ───────────── status bar ─────────────
-  function renderStatus() {
-    const dot = root.querySelector(".la-dot"); const txt = root.querySelector(".la-status-text"); const btn = root.querySelector(".la-refresh");
-    const label = btn.querySelector("span");
-    label.textContent = state.loading ? t("refreshing") : t("refresh");
-    btn.disabled = state.loading; btn.classList.toggle("spin", state.loading);
-    const ps = state.data ? Object.values(state.data.platforms || {}) : [];
-    const ok = ps.filter((p) => p.status === "ok" && !p.stale).length;
-    const stale = ps.some((p) => p.stale) || (state.apiDown && state.data);
-    let s, msg;
-    if (state.loading && !state.data) { s = "busy"; msg = t("refreshing"); }
-    else if (!state.data) { s = "off"; msg = t("waiting"); }
-    else if (ok > 0 && !state.apiDown) { s = stale ? "stale" : "live"; msg = `${t("live")} · ${t("updated")} ${rel(new Date(state.fetchedAt).toISOString())}`; }
-    else if (state.apiDown && API) { s = state.everOk ? "stale" : "off"; msg = state.everOk ? `${t("offline")} · ${t("cached")}` : t("offline"); }
-    else { s = "off"; msg = t("waiting"); }
-    dot.dataset.state = s; txt.textContent = msg;
-  }
-
-  function renderAll() { PLATFORMS.forEach(renderCard); renderTimeline(); renderStatus(); }
+  function renderAll() { renderTimeline(); }
 
   // ───────────── data loading ─────────────
   async function githubDirect() {
@@ -395,7 +376,7 @@
   async function load({ manual } = {}) {
     if (state.loading) return;
     if (manual) { if (Date.now() - state.lastManual < COOLDOWN_MS && state.data) return; state.lastManual = Date.now(); }
-    state.loading = true; renderStatus();
+    state.loading = true;
     try {
       state.data = await fetchData(); state.apiDown = false; state.everOk = true; state.fetchedAt = Date.now();
     } catch (e) {
@@ -424,7 +405,6 @@
   applyStatic();
   document.querySelectorAll('[data-la="navLabel"]').forEach((el) => { el.textContent = T[lang].navLabel; });
 
-  root.querySelector(".la-refresh").addEventListener("click", () => load({ manual: true }));
   renderAll();
 
   // ───────────── scheduling: nothing is fetched until the section is near the viewport ─────────────
