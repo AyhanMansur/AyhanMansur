@@ -213,7 +213,8 @@ a {
     margin-inline-start: auto
   }
 
-  .lang-toggle {
+  .lang-toggle,
+  .theme-toggle {
     height: 32px;
     padding: 0 11px;
     font-size: .68rem
@@ -311,7 +312,8 @@ nav[aria-label="Main navigation"] {
   border-color: rgba(125, 211, 252, 0.28)
 }
 
-.lang-toggle {
+.lang-toggle,
+.theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -328,7 +330,8 @@ nav[aria-label="Main navigation"] {
   transition: color .2s, border-color .2s, background-color .2s
 }
 
-.lang-toggle:hover {
+.lang-toggle:hover,
+.theme-toggle:hover {
   border-color: var(--cyan);
   color: var(--cyan);
   background: rgba(125, 211, 252, 0.1)

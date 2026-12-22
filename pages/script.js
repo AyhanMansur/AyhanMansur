@@ -1,9 +1,75 @@
 (function () {
   "use strict";
-  (function xmasGate() {
-    var m = new Date().getMonth() + 1;
-    document.body.classList.toggle("christmas", m === 12 || m === 1);
-  })();
+  /* Christmas theme is based on the visitor's local device date. */
+  var christmasThemeTimer = null;
+  var CHRISTMAS_THEME_STORAGE_KEY = "christmas-theme-mode";
+
+  function isChristmasSeason(date) {
+    var month = date.getMonth() + 1;
+    var day = date.getDate();
+    return month === 12 || (month === 1 && day <= 31);
+  }
+
+  function applyChristmasTheme() {
+    var now = new Date();
+    var inSeason = isChristmasSeason(now);
+    var mode = null;
+
+    try {
+      mode = localStorage.getItem(CHRISTMAS_THEME_STORAGE_KEY);
+    } catch (error) {}
+
+    if (!inSeason) {
+      try {
+        localStorage.removeItem(CHRISTMAS_THEME_STORAGE_KEY);
+      } catch (error) {}
+      mode = null;
+    }
+
+    var christmasEnabled =
+      inSeason && (mode === "christmas" || mode !== "default");
+    document.body.classList.toggle("christmas", christmasEnabled);
+
+    var themeToggle = document.getElementById("themeToggle");
+    if (themeToggle) {
+      themeToggle.hidden = !inSeason;
+      themeToggle.textContent = christmasEnabled ? "Default" : "Christmas";
+      themeToggle.setAttribute(
+        "aria-label",
+        christmasEnabled ? "Switch to default theme" : "Switch to Christmas theme",
+      );
+      themeToggle.setAttribute("aria-pressed", christmasEnabled ? "true" : "false");
+    }
+
+    if (christmasThemeTimer !== null) {
+      window.clearTimeout(christmasThemeTimer);
+    }
+    var nextMidnight = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() + 1,
+    );
+    christmasThemeTimer = window.setTimeout(
+      applyChristmasTheme,
+      nextMidnight.getTime() - now.getTime() + 100,
+    );
+  }
+
+  applyChristmasTheme();
+  var themeToggle = document.getElementById("themeToggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var christmasEnabled = document.body.classList.contains("christmas");
+      var mode = christmasEnabled ? "default" : "christmas";
+      try {
+        localStorage.setItem(CHRISTMAS_THEME_STORAGE_KEY, mode);
+      } catch (error) {}
+      applyChristmasTheme();
+    });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) applyChristmasTheme();
+  });
 
   const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
   const isLowPower = window.matchMedia(
