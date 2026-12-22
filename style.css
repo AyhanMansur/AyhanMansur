@@ -5,7 +5,6 @@
   font-style: normal;
   font-display: swap;
 }
-
 @font-face {
   font-family: "JetBrains Mono";
   src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2");
@@ -29,7 +28,6 @@
   font-style: normal;
   font-display: swap;
 }
-
 @font-face {
   font-family: "Vazirmatn";
   src: url("fonts/Vazirmatn%5Bwght%5D.woff2") format("woff2");
@@ -39,22 +37,21 @@
 }
 
 :root {
-  --nav-turquoise: rgba(3, 37, 39, 0.88);
-  --navy: #0b1a12;
-  --navy-2: #0e2417;
-  --panel: #123020;
-  --grid: rgba(190, 255, 200, 0.05);
-  --grid-strong: rgba(190, 255, 200, 0.14);
-  --ink: #eef7ee;
-  --ink-dim: #a7c9ad;
-  --ink-faint: #5e8a68;
-  --cyan: #ffd76a;
-  --cyan-bright: #ffe9a8;
-  --amber: #ffd76a;
+  --navy: #0a1c30;
+  --navy-2: #0d2440;
+  --panel: #0f2947;
+  --grid: rgba(125, 211, 252, 0.07);
+  --grid-strong: rgba(125, 211, 252, 0.16);
+  --ink: #eaf4fb;
+  --ink-dim: #8fb3d1;
+  --ink-faint: #4d6f8f;
+  --cyan: #7dd3fc;
+  --cyan-bright: #c3ecff;
+  --amber: #f4a261;
   --disp: 'Space Grotesk', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --mono-fa: 'Vazirmatn', Tahoma, sans-serif;
-  --nav-h: 54px;
+  --nav-h: 64px;
   --pad: 24px;
   --max: 1040px;
 }
@@ -75,7 +72,7 @@ html {
   overflow-x: hidden;
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
-  overscroll-behavior-y: auto
+  overscroll-behavior-y: none
 }
 
 html[dir="rtl"] body,
@@ -85,19 +82,16 @@ html[dir="rtl"] .disp {
 
 body {
   font-family: var(--mono);
-  background-color: var(--navy);
-  background-image:
-    linear-gradient(rgba(15, 41, 71, .35), rgba(15, 41, 71, .35)),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px;
+  background: var(--navy);
   color: var(--ink);
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  -webkit-overflow-scrolling: touch
+  -webkit-overflow-scrolling: touch;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px
 }
 
 section {
@@ -119,7 +113,7 @@ a {
   max-width: var(--max);
   margin: 0 auto;
   padding: 0 var(--pad);
-  position: relative;
+  position: relative
 }
 
 .reg {
@@ -161,70 +155,21 @@ a {
 /* NAV */
 .navbar {
   position: fixed;
-  top: 12px;
-  left: 16px;
-  right: 16px;
-  max-width: var(--max);
-  margin: 0 auto;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
   height: var(--nav-h);
-  background: var(--nav-turquoise);
-  border: 1px solid rgba(80, 138, 179, 0.22);
-  border-radius: 9999px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transform: none;
-  -webkit-transform: none;
-  -webkit-backface-visibility: visible;
-  backface-visibility: visible
+  background: rgba(10, 28, 48, 0.96);
+  border-bottom: 1px solid var(--grid-strong);
+  transform: translateZ(0)
 }
 
-@media (max-width:800px) {
+@media (min-width:800px) {
   .navbar {
-    top: max(8px, env(safe-area-inset-top));
-    left: 10px;
-    right: 10px;
-    height: 50px;
-    border-radius: 9999px
-  }
-
-  .navbar .container {
-    padding: 0 8px 0 10px;
-    gap: 6px
-  }
-
-  .logo {
-    gap: 8px;
-    min-width: 0
-  }
-
-  .logo-img {
-    width: 30px;
-    height: 30px
-  }
-
-  .logo-text {
-    font-size: .92rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis
-  }
-
-  nav[aria-label="Main navigation"] {
-    margin-inline-start: auto
-  }
-
-  .lang-toggle {
-    height: 32px;
-    padding: 0 11px;
-    font-size: .68rem
-  }
-}
-
-@media (min-width:800px) and (hover:hover) {
-  .navbar {
-    background: var(--nav-turquoise);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none
+    background: rgba(10, 28, 48, 0.9);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px)
   }
 }
 
@@ -232,8 +177,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 100%;
-  padding: 0 12px
+  height: 100%
 }
 
 .logo {
@@ -285,7 +229,7 @@ nav[aria-label="Main navigation"] {
 .nav-links {
   display: flex;
   list-style: none;
-  gap: 4px;
+  gap: 2px;
   align-items: center
 }
 
@@ -294,44 +238,38 @@ nav[aria-label="Main navigation"] {
   text-decoration: none;
   font-size: .72rem;
   font-weight: 600;
-  padding: 7px 13px;
+  padding: 9px 13px;
   text-transform: uppercase;
   letter-spacing: .08em;
   display: inline-flex;
   align-items: center;
-  border: 1px solid transparent;
-  border-radius: 9999px;
-  transition: color .2s, background-color .2s, border-color .2s
+  border-bottom: 2px solid transparent;
+  transition: .2s
 }
 
-.nav-links a:hover,
-.nav-links a[aria-current="page"] {
-  color: #ffd76a;
-  background: rgba(255, 215, 106, 0.12);
-  border-color: rgba(255, 215, 106, 0.28)
+.nav-links a:hover {
+  color: var(--cyan);
+  border-color: var(--cyan)
 }
 
 .lang-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 34px;
-  padding: 0 14px;
+  height: 32px;
+  padding: 0 12px;
   border: 1px solid var(--grid-strong);
-  border-radius: 9999px;
   background: transparent;
   color: var(--ink);
   font-family: var(--mono);
   font-size: .7rem;
   font-weight: 700;
-  cursor: pointer;
-  transition: color .2s, border-color .2s, background-color .2s
+  cursor: pointer
 }
 
 .lang-toggle:hover {
   border-color: var(--cyan);
-  color: var(--cyan);
-  background: rgba(80, 138, 179, 0.1)
+  color: var(--cyan)
 }
 
 .nav-toggle {
@@ -340,20 +278,12 @@ nav[aria-label="Main navigation"] {
   gap: 5px;
   background: transparent;
   border: none;
-  border-radius: 50%;
-  padding: 0;
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  min-height: 40px;
+  padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
   justify-content: center;
   align-items: center;
-  cursor: pointer;
-  transition: background-color .2s
-}
-
-.nav-toggle:hover {
-  background: rgba(80, 138, 179, 0.1)
+  cursor: pointer
 }
 
 .nav-toggle span {
@@ -391,17 +321,16 @@ nav[aria-label="Main navigation"] {
     position: fixed;
     top: 0;
     right: -100%;
-    width: min(82%, 300px);
+    width: 80%;
+    max-width: 300px;
     height: 100svh;
-    background: rgba(3, 37, 39, 0.96);
+    background: var(--navy-2);
     flex-direction: column;
-    justify-content: flex-start;
-    gap: 6px;
-    transition: right .3s cubic-bezier(.22, 1, .36, 1), left .3s cubic-bezier(.22, 1, .36, 1);
-    padding: calc(50px + 28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
-    border-left: 1px solid rgba(80, 138, 179, 0.18);
-    border-radius: 24px 0 0 24px;
-    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.45);
+    justify-content: center;
+    gap: 4px;
+    transition: right .3s cubic-bezier(.22, 1, .36, 1);
+    padding: 40px 24px;
+    border-left: 1px solid var(--grid-strong);
     overflow-y: auto
   }
 
@@ -409,37 +338,14 @@ nav[aria-label="Main navigation"] {
     right: 0
   }
 
-  html[dir="rtl"] .nav-links {
-    right: auto;
-    left: -100%;
-    border-left: none;
-    border-right: 1px solid rgba(80, 138, 179, 0.18);
-    border-radius: 0 24px 24px 0;
-    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45)
-  }
-
-  html[dir="rtl"] .nav-links.open {
-    left: 0
-  }
-
   .nav-links a {
     font-size: .95rem;
-    padding: 13px 16px;
-    min-height: 46px;
-    border-radius: 14px;
+    padding: 14px 16px;
     width: 100%
   }
 
   .nav-toggle {
-    display: flex;
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    min-height: 38px
-  }
-
-  .nav-toggle span {
-    width: 20px
+    display: flex
   }
 
   .nav-overlay.active {
@@ -485,7 +391,7 @@ nav[aria-label="Main navigation"] {
 
 .hero-title .line2 {
   display: block;
-  color: #ffd76a
+  color: var(--cyan)
 }
 
 .dim-row {
@@ -572,13 +478,13 @@ nav[aria-label="Main navigation"] {
 }
 
 .btn-primary {
-  background: #ffd76a;
+  background: var(--cyan);
   color: var(--navy)
 }
 
 .btn-primary:hover {
-  background: #ffe9a8;
-  border-color: #ffe9a8
+  background: var(--cyan-bright);
+  border-color: var(--cyan-bright)
 }
 
 .btn-secondary {
@@ -588,8 +494,8 @@ nav[aria-label="Main navigation"] {
 }
 
 .btn-secondary:hover {
-  border-color: #ffd76a;
-  color: #ffd76a
+  border-color: var(--cyan);
+  color: var(--cyan)
 }
 
 .btn-sm {
@@ -623,7 +529,7 @@ nav[aria-label="Main navigation"] {
 
 .hero-social a:hover {
   color: var(--cyan);
-  background: rgba(80, 138, 179, .06)
+  background: rgba(125, 211, 252, .06)
 }
 
 /* SECTION HEADERS */
@@ -740,7 +646,7 @@ nav[aria-label="Main navigation"] {
   border: 1px solid var(--grid-strong);
   padding: 20px;
   min-height: 132px;
-  background: var(--nav-turquoise)
+  background: rgba(15, 41, 71, .35)
 }
 
 .skill-card h3 {
@@ -865,41 +771,38 @@ nav[aria-label="Main navigation"] {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1px;
-  background: rgba(255, 107, 107, 0.28);
-  border: 1px solid #ff6b6b;
+  background: var(--grid-strong);
+  border: 1px solid var(--grid-strong);
   max-width: 680px
 }
 
 .contact-cell {
-  background: #0b1a12;
+  background: var(--navy);
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 16px 18px;
-  border: 1px solid rgba(255, 107, 107, 0.28);
-  transition: background-color .2s, border-color .2s
+  transition: .2s
 }
 
 .contact-cell:hover {
-  background: rgba(111, 224, 140, .08);
-  border-color: #ffd76a
+  background: rgba(125, 211, 252, .04)
 }
 
 .contact-cell svg {
-  color: #ffd76a;
+  color: var(--cyan);
   width: 22px;
   height: 22px
 }
 
 .contact-cell h4 {
   font-size: .65rem;
-  color: #ff6b6b;
+  color: var(--ink-faint);
   text-transform: uppercase;
   letter-spacing: .08em
 }
 
 .contact-cell a {
-  color: #ffd76a;
   text-decoration: none;
   font-weight: 600;
   font-size: .9rem;
@@ -999,6 +902,7 @@ nav[aria-label="Main navigation"] {
   }
 }
 
+/* ===== iOS Safari scrolling optimizations ===== */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%
@@ -1006,7 +910,7 @@ html {
 
 body {
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: auto;
+  overscroll-behavior-y: none;
   padding-bottom: env(safe-area-inset-bottom)
 }
 
@@ -1019,9 +923,10 @@ select {
   -webkit-tap-highlight-color: transparent
 }
 
+/* skip rendering of off-screen sections until they are near the viewport */
 section {
-  content-visibility: visible;
-  contain: none
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px
 }
 
 .hero {
@@ -1029,18 +934,19 @@ section {
 }
 
 .navbar {
-  -webkit-transform: none;
-  transform: none
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  padding-top: env(safe-area-inset-top)
 }
 
 .navbar .container {
-  padding-left: max(12px, env(safe-area-inset-left));
-  padding-right: max(12px, env(safe-area-inset-right))
+  padding-left: max(var(--pad), env(safe-area-inset-left));
+  padding-right: max(var(--pad), env(safe-area-inset-right))
 }
 
 .nav-links {
-  -webkit-overflow-scrolling: auto;
-  overscroll-behavior: auto
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain
 }
 
 .back-to-top {
@@ -1056,8 +962,8 @@ section {
 }
 
 .reveal {
-  -webkit-backface-visibility: visible;
-  backface-visibility: visible
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden
 }
 
 .proj,
@@ -1082,30 +988,29 @@ section {
     content-visibility: visible
   }
 }
-
 .reveal,
 .navbar,
 .btn,
 .contact-cell,
 .proj {
-  -webkit-transform: none;
-  transform: none
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0)
 }
 
 .reveal.visible {
-  -webkit-transform: translateY(0);
-  transform: translateY(0)
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0)
 }
 
 @media (hover:none) {
   .navbar {
-    background: var(--nav-turquoise);
+    background: rgba(10, 28, 48, .97);
     backdrop-filter: none;
     -webkit-backdrop-filter: none
   }
 
   .nav-links {
-    background: rgba(3, 37, 39, 0.96)
+    background: var(--navy-2)
   }
 
   .btn:hover,
@@ -1120,9 +1025,9 @@ section {
   }
 
   .btn-primary {
-    background: #7dd3fc;
+    background: var(--cyan);
     color: var(--navy);
-    border-color: #7dd3fc
+    border-color: var(--cyan)
   }
 
   .btn-secondary {
@@ -1131,7 +1036,6 @@ section {
     border-color: var(--grid-strong)
   }
 }
-
 .proj-img {
   margin: 0 0 16px;
   background: var(--panel);
@@ -1150,179 +1054,4 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover
-}
-
-body.christmas {
-  --navy: #0b1a12;
-  --navy-2: #0e2417;
-  --panel: #123020;
-  --grid: rgba(190, 255, 200, 0.05);
-  --grid-strong: rgba(190, 255, 200, 0.14);
-  --ink: #eef7ee;
-  --ink-dim: #a7c9ad;
-  --ink-faint: #5e8a68;
-  --cyan: #6fe08c;
-  --cyan-bright: #b6ffd0;
-  --amber: #ffd76a;
-}
-
-/* Keep the navbar aligned with the Live Activity panel palette. */
-body.christmas .navbar,
-body.christmas .nav-links {
-  background: var(--nav-turquoise);
-}
-
-body.christmas .navbar {
-  border-color: rgba(255, 215, 106, 0.22);
-}
-
-body.christmas .nav-links a {
-  color: #8fb3d1;
-}
-
-body.christmas .nav-links a:hover,
-body.christmas .nav-links a[aria-current="page"] {
-  color: #ffd76a;
-  background: rgba(255, 215, 106, 0.12);
-  border-color: rgba(255, 215, 106, 0.32);
-}
-
-body.christmas::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, .55), transparent),
-    radial-gradient(2px 2px at 60% 70%, rgba(255, 255, 255, .4), transparent),
-    radial-gradient(1.5px 1.5px at 80% 20%, rgba(255, 255, 255, .5), transparent),
-    radial-gradient(1.5px 1.5px at 40% 80%, rgba(255, 255, 255, .35), transparent),
-    radial-gradient(2px 2px at 90% 50%, rgba(255, 255, 255, .4), transparent),
-    radial-gradient(1px 1px at 10% 60%, rgba(255, 255, 255, .38), transparent);
-  background-size: 260px 260px;
-  background-repeat: repeat;
-  animation: xmas-snow-drift 12s linear infinite;
-  opacity: .35;
-}
-
-@keyframes xmas-snow-drift {
-  from {
-    background-position: 0 -260px
-  }
-
-  to {
-    background-position: 80px 260px
-  }
-}
-body.christmas::before {
-  z-index: 900
-}
-body.christmas .proj::before,
-body.christmas .proj::after {
-  border-color: var(--amber)
-}
-
-body.christmas .hero {
-  background: radial-gradient(ellipse 480px 240px at 50% 0%, rgba(255, 215, 106, .07), transparent 70%);
-}
-body.christmas .footer .heart {
-  color: var(--amber)
-}
-
-body.christmas .contact-grid {
-  background: rgba(255, 107, 107, 0.28);
-  border-color: #ff6b6b
-}
-
-body.christmas .contact-cell {
-  background: #0b1a12;
-  border-color: rgba(255, 107, 107, 0.28)
-}
-
-body.christmas .contact-cell:hover {
-  background: rgba(111, 224, 140, 0.08);
-  border-color: #ffd76a
-}
-
-body.christmas .contact-cell svg,
-body.christmas .contact-cell a {
-  color: #ffd76a
-}
-
-body.christmas .contact-cell h4 {
-  color: #ff6b6b
-}
-@media (prefers-reduced-motion: reduce) {
-  body.christmas::before {
-    animation: none
-  }
-}
-
-/* =====================================================================
-   iOS-ONLY LEAN SCROLL MODE (iOS WebKit only: desktop/Android untouched)
-   Keeps native momentum scrolling at 60/120fps without repaint stutter.
-   ===================================================================== */
-@supports (-webkit-touch-callout:none) {
-  html {
-    height: auto;
-    width: auto;
-    overflow: visible;
-    scroll-behavior: auto;
-    overscroll-behavior: auto
-  }
-
-  body {
-    min-height: 0;
-    width: auto;
-    overflow: visible;
-    overscroll-behavior: auto;
-    background-image: none;
-    background-color: var(--navy)
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    will-change: auto !important;
-    -webkit-backface-visibility: visible !important;
-    backface-visibility: visible !important;
-    -webkit-transform-style: flat !important
-  }
-
-  .reveal,
-  .reveal.visible {
-    opacity: 1 !important;
-    -webkit-transform: none !important;
-    transform: none !important
-  }
-
-  .proj,
-  .contact-cell,
-  .btn,
-  .back-to-top {
-    -webkit-transform: none !important;
-    transform: none !important
-  }
-
-  .navbar {
-    -webkit-transform: none !important;
-    transform: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    box-shadow: none !important;
-    background: var(--nav-turquoise);
-    contain: layout style paint
-  }
-
-  .nav-links {
-    box-shadow: none !important
-  }
-
-  body.christmas::before {
-    display: none;
-    animation: none
-  }
 }

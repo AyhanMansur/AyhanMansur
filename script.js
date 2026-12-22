@@ -1,11 +1,6 @@
 (function () {
   "use strict";
 
-  document.body.classList.add("christmas");
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeMeta) {
-    themeMeta.setAttribute("content", "#0b1a12");
-  }
 
   const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
   const isLowPower = window.matchMedia(
