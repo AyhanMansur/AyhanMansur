@@ -39,17 +39,17 @@
 }
 
 :root {
-  --nav-turquoise: rgba(3, 37, 39, 0.88);
+  --nav-turquoise: rgba(10, 28, 48, 0.88);
   --navy: #0a1c30;
   --navy-2: #0d2440;
   --panel: #0f2947;
-  --grid: rgba(80, 138, 179, 0.07);
-  --grid-strong: rgba(80, 138, 179, 0.16);
+  --grid: rgba(125, 211, 252, 0.07);
+  --grid-strong: rgba(125, 211, 252, 0.16);
   --ink: #eaf4fb;
   --ink-dim: #8fb3d1;
   --ink-faint: #4d6f8f;
-  --cyan: #508AB3;
-  --cyan-bright: #8fb3d1;
+  --cyan: #7dd3fc;
+  --cyan-bright: #c3ecff;
   --amber: #f4a261;
   --disp: 'Space Grotesk', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -1149,48 +1149,11 @@ section {
   object-fit: cover
 }
 
-body.christmas {
-  --navy: #0b1a12;
-  --navy-2: #0e2417;
-  --panel: #123020;
-  --grid: rgba(190, 255, 200, 0.05);
-  --grid-strong: rgba(190, 255, 200, 0.14);
-  --ink: #eef7ee;
-  --ink-dim: #a7c9ad;
-  --ink-faint: #5e8a68;
-  --cyan: #6fe08c;
-  /* festive green accent */
-  --cyan-bright: #b6ffd0;
-  --amber: #ffd76a;
-  /* gold */
-}
-
-/* Keep the navbar aligned with the Live Activity panel palette. */
-body.christmas .navbar,
-body.christmas .nav-links {
-  background: var(--nav-turquoise);
-}
-
-body.christmas .navbar {
-  border-color: rgba(255, 215, 106, 0.22);
-}
-
-body.christmas .nav-links a {
-  color: #8fb3d1;
-}
-
-body.christmas .nav-links a:hover,
-body.christmas .nav-links a[aria-current="page"] {
-  color: #ffd76a;
-  background: rgba(255, 215, 106, 0.12);
-  border-color: rgba(255, 215, 106, 0.32);
-}
-
 body.christmas::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 900;
   pointer-events: none;
   background-image:
     radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, .55), transparent),
@@ -1202,7 +1165,7 @@ body.christmas::before {
   background-size: 260px 260px;
   background-repeat: repeat;
   animation: xmas-snow-drift 12s linear infinite;
-  opacity: .35;
+  opacity: .35
 }
 
 @keyframes xmas-snow-drift {
@@ -1214,20 +1177,7 @@ body.christmas::before {
     background-position: 80px 260px
   }
 }
-body.christmas::before {
-  z-index: 900
-}
-body.christmas .proj::before,
-body.christmas .proj::after {
-  border-color: var(--amber)
-}
 
-body.christmas .hero {
-  background: radial-gradient(ellipse 480px 240px at 50% 0%, rgba(255, 215, 106, .07), transparent 70%);
-}
-body.christmas .footer .heart {
-  color: var(--amber)
-}
 @media (prefers-reduced-motion: reduce) {
   body.christmas::before {
     animation: none
