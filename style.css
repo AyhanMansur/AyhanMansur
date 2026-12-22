@@ -160,14 +160,14 @@ a {
   right: 0;
   z-index: 1000;
   height: var(--nav-h);
-  background: rgba(10, 28, 48, 0.96);
+  background: var(--navy);
   border-bottom: 1px solid var(--grid-strong);
   transform: translateZ(0)
 }
 
 @media (min-width:800px) {
   .navbar {
-    background: rgba(10, 28, 48, 0.9);
+    background: var(--navy);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px)
   }
@@ -1004,7 +1004,7 @@ section {
 
 @media (hover:none) {
   .navbar {
-    background: rgba(10, 28, 48, .97);
+    background: var(--navy);
     backdrop-filter: none;
     -webkit-backdrop-filter: none
   }

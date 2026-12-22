@@ -1,6 +1,10 @@
 /* ===== AyhanX Live Activity — built on the portfolio's existing tokens (style.css :root) ===== */
 .la { --gh: #c3ecff; --tg: #4cc3ff; --xx: #eaf4fb; --ig: #f4a261; --ok: #6ee7a8; }
 
+/* Live Activity section — background matches the skill-card panel colour
+   (style.css .skill-card: rgba(15, 41, 71, .35) → --panel). */
+section.la { background: var(--panel) }
+
 /* ───────────── Christmas theme (gated by body.christmas — Jan 1 … Dec 25) ───────────── */
 /* Retints only this section: green grid, snow accents, red/gold accents, festive
    contribution-grid intensity. Everything else (nav, hero, projects…) stays as-is. */
