@@ -1153,6 +1153,7 @@ body.christmas::before {
   content: "";
   position: fixed;
   inset: 0;
+  display: block;
   z-index: 900;
   pointer-events: none;
   background-image:
@@ -1202,7 +1203,11 @@ body.christmas::before {
     width: auto;
     overflow: visible;
     overscroll-behavior: auto;
-    background-image: none;
+    background-image:
+      linear-gradient(rgba(15, 41, 71, .35), rgba(15, 41, 71, .35)),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
     background-color: var(--navy)
   }
 
