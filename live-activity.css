@@ -214,3 +214,8 @@ html[dir="rtl"] .la-refresh svg, html[dir="rtl"] .la-ico svg { transform: none }
   .la-dot, .la-skel i, .la-refresh.spin svg { animation: none !important }
   .la-ig-cell img { transition: none }
 }
+@supports (-webkit-touch-callout:none) {
+  body.christmas .la::before { display: none; animation: none !important }
+  .la-dot, .la-skel i, .la-refresh.spin svg { animation: none !important }
+  .la-contrib-col i.lv4, body.christmas .la .la-contrib-col i.lv4 { box-shadow: none }
+}

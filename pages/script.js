@@ -114,8 +114,12 @@
     if (hasTyping) document.getElementById("typingCursor").style.display = "none";
   }
 
+  const isIOS =
+    /iP(hone|ad|od)/.test(navigator.platform) ||
+    (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
+
   const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
+  if (!isIOS && "IntersectionObserver" in window) {
     const ro = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {
@@ -131,23 +135,30 @@
   } else reveals.forEach((el) => el.classList.add("visible"));
 
   const backBtn = document.getElementById("backToTop");
-  let st = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!st) {
-        st = true;
-        requestAnimationFrame(() => {
-          backBtn.classList.toggle("visible", window.scrollY > 500);
-          st = false;
-        });
-      }
-    },
-    { passive: true },
-  );
-  backBtn.addEventListener("click", () =>
-    window.scrollTo({ top: 0, behavior: "smooth" }),
-  );
+  if (backBtn) {
+    let st = false;
+    let lastShow = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!st) {
+          st = true;
+          requestAnimationFrame(() => {
+            const show = window.scrollY > 500;
+            if (show !== lastShow) {
+              lastShow = show;
+              backBtn.classList.toggle("visible", show);
+            }
+            st = false;
+          });
+        }
+      },
+      { passive: true },
+    );
+    backBtn.addEventListener("click", () =>
+      window.scrollTo({ top: 0, behavior: isIOS ? "auto" : "smooth" }),
+    );
+  }
 
   const translations = {
     en: {
