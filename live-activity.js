@@ -3,16 +3,6 @@
    is shown live straight from GitHub's public API; other platforms are reported as not connected. */
 (function () {
   "use strict";
-
-  /* ── Christmas theme gate: active Dec 1 → Jan 1 (auto reverts) ─────────
-     Sets body.christmas; live-activity.css scoping is all there.          */
-  (function xmasGate() {
-    const now = new Date();
-    const m = now.getMonth() + 1; // 1-12
-    const active = m === 12 || m === 1;
-    document.body.classList.toggle("christmas", active);
-  })();
-
   const root = document.getElementById("activity");
   if (!root) return;
 

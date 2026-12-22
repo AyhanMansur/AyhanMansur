@@ -1,5 +1,13 @@
 (function () {
   "use strict";
+
+  /* Christmas site-theme gate: active Dec 1 → Jan 31, auto-reverts.
+     Runs on every page since script.js is loaded site-wide. */
+  (function xmasGate() {
+    var m = new Date().getMonth() + 1;
+    document.body.classList.toggle("christmas", m === 12 || m === 1);
+  })();
+
   const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
   const isLowPower = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
