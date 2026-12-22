@@ -133,11 +133,13 @@
   function itemText(it) {
     const m = it.meta || {};
     if (it.platform === "github") {
-      const repo = (m.repo || "").split("/").pop();
+      const repo = (m.repo || "").split("/").pop() || "GitHub";
       if (it.kind === "repo") return t("created", repo);
       if (it.kind === "release") return t("released", m.tag, repo);
-      if (it.kind === "pr") return t("pr", it.text);
-      return it.text || t("push", repo);
+      if (it.kind === "pr") return t("pr", it.text || "");
+      if (it.text) return it.text;
+      // fallback when payload is sparse: build a label from meta
+      return t("push", repo) + (m.branch ? " on " + m.branch : "") + (m.sha ? "  #" + m.sha : "");
     }
     if (it.text) return it.text;
     return it.platform === "instagram" ? t("reel") : t("post");
@@ -323,7 +325,11 @@
         const di = 6 - ((Math.floor((NOW - ts) / DAY) - wi * 7) % 7);
         weeks[49 - wi][Math.max(0, Math.min(6, di))] += n;
       }
-      if (items.length < 8) items.push({ id: "gh-" + ev.id, platform: "github", kind: "commit", text: last ? String(last.message).split("\n")[0].slice(0, 200) : "", url: `https://github.com/${ev.repo.name}/commit/${sha}`, date: new Date(ts).toISOString(), meta: { repo: ev.repo.name, repoUrl: "https://github.com/" + ev.repo.name, branch: String(p.ref || "").replace(/^refs\/heads\//, "") || null, sha: sha.slice(0, 7), commitCount: n } });
+      const repoFull = ev.repo.name;
+      const branch = String(p.ref || "").replace(/^refs\/heads\//, "") || null;
+      const lastMsg = last ? String(last.message || "").trim() : "";
+      const label = lastMsg ? lastMsg.split("\n")[0].slice(0, 200) : "Push to " + repoFull + (branch ? " on " + branch : "");
+      if (items.length < 8) items.push({ id: "gh-" + ev.id, platform: "github", kind: "commit", text: label, url: `https://github.com/${repoFull}/commit/${sha}`, date: new Date(ts).toISOString(), meta: { repo: repoFull, repoUrl: "https://github.com/" + repoFull, branch, sha: sha.slice(0, 7), commitCount: n } });
     }
     const total = weeks.flat().reduce((a, b) => a + b, 0);
     const v = { status: items.length ? "ok" : "empty", profileUrl: "https://github.com/" + GH_USER, items, meta: { avatar: avatar ? avatar + (avatar.includes("?") ? "&" : "?") + "s=96" : null, activity: { weeks, total } } };
@@ -358,13 +364,20 @@
 
   async function fetchData() {
     if (API) {
-      const res = await fetch(API + "/api/activity", { headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error("http " + res.status);
-      const data = await res.json();
-      // GitHub-only mode: strip non-GitHub platforms and filter timeline
-      const gh = data.platforms && data.platforms.github;
-      const timeline = (data.timeline || []).filter((i) => i.platform === "github");
-      return { platforms: { github: gh || { status: "error", items: [] } }, timeline };
+      try {
+        const res = await fetch(API + "/api/activity", { headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error("http " + res.status);
+        const data = await res.json();
+        // GitHub-only mode: strip non-GitHub platforms and filter timeline
+        const gh = data.platforms && data.platforms.github;
+        const timeline = (data.timeline || []).filter((i) => i.platform === "github");
+        return { platforms: { github: gh || { status: "error", items: [] } }, timeline };
+      } catch (e) {
+        // API down or CORS-blocked → fall back to GitHub's public API directly.
+        const platforms = {};
+        try { platforms.github = await githubDirect(); } catch (err) { platforms.github = { status: "error", reason: err.reason, items: [] }; }
+        return { platforms, timeline: platforms.github.status === "ok" ? platforms.github.items : [] };
+      }
     }
     // No API configured: GitHub straight from its public API.
     const platforms = {};
