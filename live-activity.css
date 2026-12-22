@@ -6,16 +6,16 @@
 /* Retints only this section: green grid, snow accents, red/gold accents, festive
    contribution-grid intensity. Everything else (nav, hero, projects…) stays as-is. */
 body.christmas .la {
-  --gh: #ffd76a;          /* gold accent */
-  --ok: #6fe08c;          /* green "live" dot */
-  --xmas-red: #ff6b6b;
-  --xmas-green: #6fe08c;
+  --gh: #508AB3;
+  --ok: #508AB3;
+  --xmas-red: #508AB3;
+  --xmas-green: #508AB3;
 }
 body.christmas .la .la-bar {
-  border-color: rgba(255, 107, 107, .35);
+  border-color: rgba(80, 138, 179, .35);
   background:
-    radial-gradient(circle 60px at 90% 0%, rgba(255, 107, 107, .12), transparent 60%),
-    radial-gradient(circle 80px at 10% 100%, rgba(111, 224, 140, .10), transparent 60%),
+    radial-gradient(circle 60px at 90% 0%, rgba(80, 138, 179, .12), transparent 60%),
+    radial-gradient(circle 80px at 10% 100%, rgba(80, 138, 179, .10), transparent 60%),
     rgba(15, 41, 71, .45)
 }
 body.christmas .la .la-status::before {
@@ -52,14 +52,14 @@ body.christmas .la .container { position: relative; z-index: 1 }
 
 /* festive contribution-grid intensity (replaces cyan shades) */
 body.christmas .la .la-contrib-col i.lv0 { background: rgba(15, 41, 71, .55) }
-body.christmas .la .la-contrib-col i.lv1 { background: rgba(255, 107, 107, .30); border-color: rgba(255, 107, 107, .35) }
-body.christmas .la .la-contrib-col i.lv2 { background: rgba(255, 107, 107, .55); border-color: rgba(255, 107, 107, .55) }
-body.christmas .la .la-contrib-col i.lv3 { background: rgba(255, 215, 106, .70); border-color: rgba(255, 215, 106, .65) }
-body.christmas .la .la-contrib-col i.lv4 { background: #ffd76a; border-color: #ffe9a8; box-shadow: 0 0 6px rgba(255, 215, 106, .4) }
-body.christmas .la .la-contrib-legend i.lv1 { background: rgba(255, 107, 107, .30) }
-body.christmas .la .la-contrib-legend i.lv2 { background: rgba(255, 107, 107, .55) }
-body.christmas .la .la-contrib-legend i.lv3 { background: rgba(255, 215, 106, .70) }
-body.christmas .la .la-contrib-legend i.lv4 { background: #ffd76a }
+body.christmas .la .la-contrib-col i.lv1 { background: rgba(80, 138, 179, .30); border-color: rgba(80, 138, 179, .35) }
+body.christmas .la .la-contrib-col i.lv2 { background: rgba(80, 138, 179, .55); border-color: rgba(80, 138, 179, .55) }
+body.christmas .la .la-contrib-col i.lv3 { background: rgba(80, 138, 179, .70); border-color: rgba(80, 138, 179, .65) }
+body.christmas .la .la-contrib-col i.lv4 { background: #508AB3; border-color: #8fb3d1; box-shadow: 0 0 6px rgba(80, 138, 179, .4) }
+body.christmas .la .la-contrib-legend i.lv1 { background: rgba(80, 138, 179, .30) }
+body.christmas .la .la-contrib-legend i.lv2 { background: rgba(80, 138, 179, .55) }
+body.christmas .la .la-contrib-legend i.lv3 { background: rgba(80, 138, 179, .70) }
+body.christmas .la .la-contrib-legend i.lv4 { background: #508AB3 }
 
 /* timeline items + refresh button */
 body.christmas .la .la-item[data-platform="github"] { --accent: var(--gh) }

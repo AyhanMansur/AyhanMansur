@@ -485,7 +485,7 @@ nav[aria-label="Main navigation"] {
 
 .hero-title .line2 {
   display: block;
-  color: var(--cyan)
+  color: #7dd3fc
 }
 
 .dim-row {
@@ -572,13 +572,13 @@ nav[aria-label="Main navigation"] {
 }
 
 .btn-primary {
-  background: var(--cyan);
+  background: #7dd3fc;
   color: var(--navy)
 }
 
 .btn-primary:hover {
-  background: var(--cyan-bright);
-  border-color: var(--cyan-bright)
+  background: #c3ecff;
+  border-color: #c3ecff
 }
 
 .btn-secondary {
@@ -588,8 +588,8 @@ nav[aria-label="Main navigation"] {
 }
 
 .btn-secondary:hover {
-  border-color: var(--cyan);
-  color: var(--cyan)
+  border-color: #7dd3fc;
+  color: #7dd3fc
 }
 
 .btn-sm {
@@ -865,38 +865,41 @@ nav[aria-label="Main navigation"] {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1px;
-  background: var(--grid-strong);
-  border: 1px solid var(--grid-strong);
+  background: rgba(80, 138, 179, 0.16);
+  border: 1px solid rgba(80, 138, 179, 0.16);
   max-width: 680px
 }
 
 .contact-cell {
-  background: var(--navy);
+  background: #0a1c30;
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 16px 18px;
-  transition: .2s
+  border: 1px solid rgba(80, 138, 179, 0.16);
+  transition: background-color .2s, border-color .2s
 }
 
 .contact-cell:hover {
-  background: rgba(80, 138, 179, .04)
+  background: rgba(80, 138, 179, .04);
+  border-color: #508AB3
 }
 
 .contact-cell svg {
-  color: var(--cyan);
+  color: #508AB3;
   width: 22px;
   height: 22px
 }
 
 .contact-cell h4 {
   font-size: .65rem;
-  color: var(--ink-faint);
+  color: #8fb3d1;
   text-transform: uppercase;
   letter-spacing: .08em
 }
 
 .contact-cell a {
+  color: #508AB3;
   text-decoration: none;
   font-weight: 600;
   font-size: .9rem;
@@ -1117,9 +1120,9 @@ section {
   }
 
   .btn-primary {
-    background: var(--cyan);
+    background: #7dd3fc;
     color: var(--navy);
-    border-color: var(--cyan)
+    border-color: #7dd3fc
   }
 
   .btn-secondary {
@@ -1153,16 +1156,14 @@ body.christmas {
   --navy: #0b1a12;
   --navy-2: #0e2417;
   --panel: #123020;
-  --grid: rgba(190, 255, 200, 0.05);
-  --grid-strong: rgba(190, 255, 200, 0.14);
+  --grid: rgba(80, 138, 179, 0.05);
+  --grid-strong: rgba(80, 138, 179, 0.14);
   --ink: #eef7ee;
   --ink-dim: #a7c9ad;
   --ink-faint: #5e8a68;
-  --cyan: #6fe08c;
-  /* festive green accent */
-  --cyan-bright: #b6ffd0;
-  --amber: #ffd76a;
-  /* gold */
+  --cyan: #508AB3;
+  --cyan-bright: #8fb3d1;
+  --amber: #508AB3;
 }
 
 /* Keep the navbar aligned with the Live Activity panel palette. */
@@ -1172,7 +1173,7 @@ body.christmas .nav-links {
 }
 
 body.christmas .navbar {
-  border-color: rgba(255, 215, 106, 0.22);
+  border-color: rgba(80, 138, 179, 0.22);
 }
 
 body.christmas .nav-links a {
@@ -1181,9 +1182,9 @@ body.christmas .nav-links a {
 
 body.christmas .nav-links a:hover,
 body.christmas .nav-links a[aria-current="page"] {
-  color: #ffd76a;
-  background: rgba(255, 215, 106, 0.12);
-  border-color: rgba(255, 215, 106, 0.32);
+  color: #508AB3;
+  background: rgba(80, 138, 179, 0.12);
+  border-color: rgba(80, 138, 179, 0.32);
 }
 
 body.christmas::before {
@@ -1223,10 +1224,34 @@ body.christmas .proj::after {
 }
 
 body.christmas .hero {
-  background: radial-gradient(ellipse 480px 240px at 50% 0%, rgba(255, 215, 106, .07), transparent 70%);
+  background: radial-gradient(ellipse 480px 240px at 50% 0%, rgba(80, 138, 179, .07), transparent 70%);
 }
 body.christmas .footer .heart {
   color: var(--amber)
+}
+
+body.christmas .contact-grid {
+  background: rgba(255, 107, 107, 0.28);
+  border-color: #ff6b6b
+}
+
+body.christmas .contact-cell {
+  background: #0b1a12;
+  border-color: rgba(255, 107, 107, 0.28)
+}
+
+body.christmas .contact-cell:hover {
+  background: rgba(111, 224, 140, 0.08);
+  border-color: #ffd76a
+}
+
+body.christmas .contact-cell svg,
+body.christmas .contact-cell a {
+  color: #ffd76a
+}
+
+body.christmas .contact-cell h4 {
+  color: #ff6b6b
 }
 @media (prefers-reduced-motion: reduce) {
   body.christmas::before {
