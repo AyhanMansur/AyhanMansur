@@ -1234,9 +1234,11 @@ body.christmas::before {
     background-position: 80px 260px
   }
 }
+
 body.christmas::before {
   z-index: 900
 }
+
 body.christmas .proj::before,
 body.christmas .proj::after {
   border-color: var(--amber)
@@ -1245,14 +1247,17 @@ body.christmas .proj::after {
 body.christmas .hero {
   background: radial-gradient(ellipse 480px 240px at 50% 0%, rgba(255, 215, 106, .07), transparent 70%);
 }
+
 body.christmas .footer .heart {
   color: var(--amber)
 }
+
 @media (prefers-reduced-motion: reduce) {
   body.christmas::before {
     animation: none
   }
 }
+
 @supports (-webkit-touch-callout:none) {
   html {
     height: auto;
