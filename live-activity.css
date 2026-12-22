@@ -1,5 +1,5 @@
 /* ===== AyhanX Live Activity — built on the portfolio's existing tokens (style.css :root) ===== */
-.la { --gh: #c3ecff; --tg: #4cc3ff; --xx: #eaf4fb; --ig: #f4a261; --ok: #6ee7a8; }
+.la { --gh: #508AB3; --tg: #508AB3; --xx: #eaf4fb; --ig: #f4a261; --ok: #6ee7a8; }
 
 
 /* ───────────── Christmas theme (gated by body.christmas — Jan 1 … Dec 25) ───────────── */
@@ -139,7 +139,7 @@ a.la-tag:hover { border-color: var(--accent); color: var(--accent) }
   width: 11px;
   height: 11px;
   flex-shrink: 0;
-  border: 1px solid rgba(125, 211, 252, .1);
+  border: 1px solid rgba(80, 138, 179, .1);
   border-radius: 2px;
   background: rgba(15, 41, 71, .55);
   transition: transform .15s;
@@ -147,14 +147,14 @@ a.la-tag:hover { border-color: var(--accent); color: var(--accent) }
 .la-contrib-col i:hover { transform: scale(1.18) }
 /* 5 intensity levels */
 .la-contrib-col i.lv0 { background: rgba(15, 41, 71, .55) }
-.la-contrib-col i.lv1 { background: rgba(125, 211, 252, .22); border-color: rgba(125, 211, 252, .25) }
-.la-contrib-col i.lv2 { background: rgba(125, 211, 252, .45); border-color: rgba(125, 211, 252, .4) }
-.la-contrib-col i.lv3 { background: rgba(125, 211, 252, .72); border-color: rgba(125, 211, 252, .65) }
-.la-contrib-col i.lv4 { background: var(--cyan); border-color: var(--cyan-bright); box-shadow: 0 0 6px rgba(125, 211, 252, .35) }
+.la-contrib-col i.lv1 { background: rgba(80, 138, 179, .22); border-color: rgba(80, 138, 179, .25) }
+.la-contrib-col i.lv2 { background: rgba(80, 138, 179, .45); border-color: rgba(80, 138, 179, .4) }
+.la-contrib-col i.lv3 { background: rgba(80, 138, 179, .72); border-color: rgba(80, 138, 179, .65) }
+.la-contrib-col i.lv4 { background: var(--cyan); border-color: var(--cyan-bright); box-shadow: 0 0 6px rgba(80, 138, 179, .35) }
 .la-contrib-legend i.lv0 { background: rgba(15, 41, 71, .55) }
-.la-contrib-legend i.lv1 { background: rgba(125, 211, 252, .22) }
-.la-contrib-legend i.lv2 { background: rgba(125, 211, 252, .45) }
-.la-contrib-legend i.lv3 { background: rgba(125, 211, 252, .72) }
+.la-contrib-legend i.lv1 { background: rgba(80, 138, 179, .22) }
+.la-contrib-legend i.lv2 { background: rgba(80, 138, 179, .45) }
+.la-contrib-legend i.lv3 { background: rgba(80, 138, 179, .72) }
 .la-contrib-legend i.lv4 { background: var(--cyan) }
 @media (max-width: 420px) {
   .la-contrib-col i { width: 9px; height: 9px }
@@ -174,7 +174,7 @@ a.la-tag:hover { border-color: var(--accent); color: var(--accent) }
 
 /* skeletons */
 .la-skel { display: flex; flex-direction: column; gap: 10px }
-.la-skel i { display: block; height: 12px; background: linear-gradient(90deg, rgba(125, 211, 252, .06) 25%, rgba(125, 211, 252, .16) 50%, rgba(125, 211, 252, .06) 75%); background-size: 200% 100%; animation: la-shimmer 1.4s linear infinite }
+.la-skel i { display: block; height: 12px; background: linear-gradient(90deg, rgba(80, 138, 179, .06) 25%, rgba(80, 138, 179, .16) 50%, rgba(80, 138, 179, .06) 75%); background-size: 200% 100%; animation: la-shimmer 1.4s linear infinite }
 .la-skel i:nth-child(1) { width: 40%; height: 16px }
 .la-skel i:nth-child(2) { width: 100% }
 .la-skel i:nth-child(3) { width: 82% }
@@ -193,7 +193,7 @@ a.la-tag:hover { border-color: var(--accent); color: var(--accent) }
 .la-item { --accent: var(--cyan); position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; border: 1px solid transparent; transition: border-color .2s, background .2s }
 .la-item + .la-item { margin-top: 6px }
 .la-item::before { content: ""; position: absolute; inset-inline-start: -25px; top: 22px; width: 9px; height: 9px; background: var(--navy); border: 1.5px solid var(--accent) }
-.la-item:hover, .la-item:focus-within { border-color: var(--grid-strong); background: rgba(125, 211, 252, .04) }
+.la-item:hover, .la-item:focus-within { border-color: var(--grid-strong); background: rgba(80, 138, 179, .04) }
 .la-item[data-platform="github"] { --accent: var(--gh) }
 .la-item-ico { color: var(--accent); flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px }
 .la-item-ico svg { width: 100%; height: 100% }
