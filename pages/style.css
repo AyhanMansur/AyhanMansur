@@ -1211,8 +1211,15 @@ section.page-top {
   }
 
   body.christmas::before {
-    display: none;
-    animation: none
+    animation: xmas-snow-drift 12s linear infinite !important;
+    will-change: background-position
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body.christmas::before {
+      animation: none !important;
+      will-change: auto
+    }
   }
 }
 
