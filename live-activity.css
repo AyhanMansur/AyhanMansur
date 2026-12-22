@@ -1,21 +1,21 @@
 /* ===== AyhanX Live Activity — built on the portfolio's existing tokens (style.css :root) ===== */
-.la { --gh: #508AB3; --tg: #508AB3; --xx: #eaf4fb; --ig: #f4a261; --ok: #6ee7a8; }
+.la { --gh: #ffd76a; --tg: #ffd76a; --xx: #eef7ee; --ig: #ff6b6b; --ok: #6fe08c; }
 
 
 /* ───────────── Christmas theme (gated by body.christmas — Jan 1 … Dec 25) ───────────── */
 /* Retints only this section: green grid, snow accents, red/gold accents, festive
    contribution-grid intensity. Everything else (nav, hero, projects…) stays as-is. */
 body.christmas .la {
-  --gh: #508AB3;
-  --ok: #508AB3;
-  --xmas-red: #508AB3;
-  --xmas-green: #508AB3;
+  --gh: #ffd76a;
+  --ok: #6fe08c;
+  --xmas-red: #ff6b6b;
+  --xmas-green: #6fe08c;
 }
 body.christmas .la .la-bar {
-  border-color: rgba(80, 138, 179, .35);
+  border-color: rgba(255, 107, 107, .35);
   background:
-    radial-gradient(circle 60px at 90% 0%, rgba(80, 138, 179, .12), transparent 60%),
-    radial-gradient(circle 80px at 10% 100%, rgba(80, 138, 179, .10), transparent 60%),
+    radial-gradient(circle 60px at 90% 0%, rgba(255, 107, 107, .12), transparent 60%),
+    radial-gradient(circle 80px at 10% 100%, rgba(111, 224, 140, .10), transparent 60%),
     rgba(15, 41, 71, .45)
 }
 body.christmas .la .la-status::before {
@@ -52,14 +52,14 @@ body.christmas .la .container { position: relative; z-index: 1 }
 
 /* festive contribution-grid intensity (replaces cyan shades) */
 body.christmas .la .la-contrib-col i.lv0 { background: rgba(15, 41, 71, .55) }
-body.christmas .la .la-contrib-col i.lv1 { background: rgba(80, 138, 179, .30); border-color: rgba(80, 138, 179, .35) }
-body.christmas .la .la-contrib-col i.lv2 { background: rgba(80, 138, 179, .55); border-color: rgba(80, 138, 179, .55) }
-body.christmas .la .la-contrib-col i.lv3 { background: rgba(80, 138, 179, .70); border-color: rgba(80, 138, 179, .65) }
-body.christmas .la .la-contrib-col i.lv4 { background: #508AB3; border-color: #8fb3d1; box-shadow: 0 0 6px rgba(80, 138, 179, .4) }
-body.christmas .la .la-contrib-legend i.lv1 { background: rgba(80, 138, 179, .30) }
-body.christmas .la .la-contrib-legend i.lv2 { background: rgba(80, 138, 179, .55) }
-body.christmas .la .la-contrib-legend i.lv3 { background: rgba(80, 138, 179, .70) }
-body.christmas .la .la-contrib-legend i.lv4 { background: #508AB3 }
+body.christmas .la .la-contrib-col i.lv1 { background: rgba(255, 107, 107, .30); border-color: rgba(255, 107, 107, .35) }
+body.christmas .la .la-contrib-col i.lv2 { background: rgba(255, 107, 107, .55); border-color: rgba(255, 107, 107, .55) }
+body.christmas .la .la-contrib-col i.lv3 { background: rgba(255, 215, 106, .70); border-color: rgba(255, 215, 106, .65) }
+body.christmas .la .la-contrib-col i.lv4 { background: #ffd76a; border-color: #ffe9a8; box-shadow: 0 0 6px rgba(255, 215, 106, .4) }
+body.christmas .la .la-contrib-legend i.lv1 { background: rgba(255, 107, 107, .30) }
+body.christmas .la .la-contrib-legend i.lv2 { background: rgba(255, 107, 107, .55) }
+body.christmas .la .la-contrib-legend i.lv3 { background: rgba(255, 215, 106, .70) }
+body.christmas .la .la-contrib-legend i.lv4 { background: #ffd76a }
 
 /* timeline items + refresh button */
 body.christmas .la .la-item[data-platform="github"] { --accent: var(--gh) }
@@ -139,7 +139,7 @@ a.la-tag:hover { border-color: var(--accent); color: var(--accent) }
   width: 11px;
   height: 11px;
   flex-shrink: 0;
-  border: 1px solid rgba(80, 138, 179, .1);
+  border: 1px solid rgba(111, 224, 140, .1);
   border-radius: 2px;
   background: rgba(15, 41, 71, .55);
   transition: transform .15s;
@@ -147,14 +147,14 @@ a.la-tag:hover { border-color: var(--accent); color: var(--accent) }
 .la-contrib-col i:hover { transform: scale(1.18) }
 /* 5 intensity levels */
 .la-contrib-col i.lv0 { background: rgba(15, 41, 71, .55) }
-.la-contrib-col i.lv1 { background: rgba(80, 138, 179, .22); border-color: rgba(80, 138, 179, .25) }
-.la-contrib-col i.lv2 { background: rgba(80, 138, 179, .45); border-color: rgba(80, 138, 179, .4) }
-.la-contrib-col i.lv3 { background: rgba(80, 138, 179, .72); border-color: rgba(80, 138, 179, .65) }
-.la-contrib-col i.lv4 { background: var(--cyan); border-color: var(--cyan-bright); box-shadow: 0 0 6px rgba(80, 138, 179, .35) }
+.la-contrib-col i.lv1 { background: rgba(111, 224, 140, .22); border-color: rgba(111, 224, 140, .25) }
+.la-contrib-col i.lv2 { background: rgba(111, 224, 140, .45); border-color: rgba(111, 224, 140, .4) }
+.la-contrib-col i.lv3 { background: rgba(111, 224, 140, .72); border-color: rgba(111, 224, 140, .65) }
+.la-contrib-col i.lv4 { background: var(--cyan); border-color: var(--cyan-bright); box-shadow: 0 0 6px rgba(111, 224, 140, .35) }
 .la-contrib-legend i.lv0 { background: rgba(15, 41, 71, .55) }
-.la-contrib-legend i.lv1 { background: rgba(80, 138, 179, .22) }
-.la-contrib-legend i.lv2 { background: rgba(80, 138, 179, .45) }
-.la-contrib-legend i.lv3 { background: rgba(80, 138, 179, .72) }
+.la-contrib-legend i.lv1 { background: rgba(111, 224, 140, .22) }
+.la-contrib-legend i.lv2 { background: rgba(111, 224, 140, .45) }
+.la-contrib-legend i.lv3 { background: rgba(111, 224, 140, .72) }
 .la-contrib-legend i.lv4 { background: var(--cyan) }
 @media (max-width: 420px) {
   .la-contrib-col i { width: 9px; height: 9px }
@@ -174,7 +174,7 @@ a.la-tag:hover { border-color: var(--accent); color: var(--accent) }
 
 /* skeletons */
 .la-skel { display: flex; flex-direction: column; gap: 10px }
-.la-skel i { display: block; height: 12px; background: linear-gradient(90deg, rgba(80, 138, 179, .06) 25%, rgba(80, 138, 179, .16) 50%, rgba(80, 138, 179, .06) 75%); background-size: 200% 100%; animation: la-shimmer 1.4s linear infinite }
+.la-skel i { display: block; height: 12px; background: linear-gradient(90deg, rgba(111, 224, 140, .06) 25%, rgba(111, 224, 140, .16) 50%, rgba(111, 224, 140, .06) 75%); background-size: 200% 100%; animation: la-shimmer 1.4s linear infinite }
 .la-skel i:nth-child(1) { width: 40%; height: 16px }
 .la-skel i:nth-child(2) { width: 100% }
 .la-skel i:nth-child(3) { width: 82% }
@@ -193,7 +193,7 @@ a.la-tag:hover { border-color: var(--accent); color: var(--accent) }
 .la-item { --accent: var(--cyan); position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; border: 1px solid transparent; transition: border-color .2s, background .2s }
 .la-item + .la-item { margin-top: 6px }
 .la-item::before { content: ""; position: absolute; inset-inline-start: -25px; top: 22px; width: 9px; height: 9px; background: var(--navy); border: 1.5px solid var(--accent) }
-.la-item:hover, .la-item:focus-within { border-color: var(--grid-strong); background: rgba(80, 138, 179, .04) }
+.la-item:hover, .la-item:focus-within { border-color: var(--grid-strong); background: rgba(111, 224, 140, .04) }
 .la-item[data-platform="github"] { --accent: var(--gh) }
 .la-item-ico { color: var(--accent); flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px }
 .la-item-ico svg { width: 100%; height: 100% }
