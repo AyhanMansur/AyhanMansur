@@ -1,7 +1,5 @@
 (function () {
   "use strict";
-
-  /* Christmas site-theme gate: active Dec 1 -> Jan 31, auto-reverts. */
   (function xmasGate() {
     var m = new Date().getMonth() + 1;
     document.body.classList.toggle("christmas", m === 12 || m === 1);
@@ -41,7 +39,8 @@
     if (e.key === "Escape") closeNav();
   });
 
-  const typingText = document.getElementById("typingText") || document.createElement("span");
+  const typingText =
+    document.getElementById("typingText") || document.createElement("span");
   const hasTyping = !!document.getElementById("typingText");
   const rolesByLang = {
     en: [
@@ -111,7 +110,8 @@
   if (!isLowPower && hasTyping) typeEffect();
   else {
     typingText.textContent = roles[0];
-    if (hasTyping) document.getElementById("typingCursor").style.display = "none";
+    if (hasTyping)
+      document.getElementById("typingCursor").style.display = "none";
   }
 
   const isIOS =
@@ -173,8 +173,7 @@
       "hero.viewProjects": "View projects",
       "hero.hireMe": "Hire me",
       "about.fig": "Fig. 01 — Profile",
-      "about.title":
-        'Python &amp; Frontend Developer',
+      "about.title": "Python &amp; Frontend Developer",
       "about.subtitle":
         "I build software tools, command-line applications, and responsive web interfaces, with Python as my strongest programming language.",
       "about.p1":
@@ -192,7 +191,7 @@
       "about.t3desc":
         "Test, refine, and keep learning through hands-on development.",
       "skills.fig": "Fig. 03 — Toolkit",
-      "skills.title": 'Skills &amp; technologies',
+      "skills.title": "Skills &amp; technologies",
       "skills.subtitle": "Technologies I use, practice, and continue to learn.",
       "skills.python": "Strong proficiency · Certificate",
       "skills.web": "Strong foundation in frontend structure and styling",
@@ -220,11 +219,11 @@
       "project.chat":
         "A chat application project. Explore the repository for its current implementation and features.",
       "projects.fig": "Fig. 04 — Repositories",
-      "projects.title": 'Projects',
+      "projects.title": "Projects",
       "projects.subtitle":
         "Tools and utilities I've built, from scanners to chat and web apps.",
       "contact.fig": "Fig. 05 — Contact",
-      "contact.title": 'Contact',
+      "contact.title": "Contact",
       "contact.subtitle": "Reach out via any of the channels below.",
       "contact.email": "Email",
       "footer.text":
@@ -244,8 +243,7 @@
       "hero.viewProjects": "مشاهده پروژه‌ها",
       "hero.hireMe": "ارتباط با من",
       "about.fig": "شکل ۰۱ — پروفایل",
-      "about.title":
-        'توسعه‌دهنده Python و فرانت‌اند',
+      "about.title": "توسعه‌دهنده Python و فرانت‌اند",
       "about.subtitle":
         "ابزارهای نرم‌افزاری، برنامه‌های خط فرمان و رابط‌های وب واکنش‌گرا می‌سازم و زبان اصلی برنامه‌نویسی من Python است.",
       "about.p1":
@@ -261,7 +259,7 @@
       "about.t3title": "بهبود",
       "about.t3desc": "آزمایش، اصلاح و ادامهٔ یادگیری از طریق توسعهٔ عملی.",
       "skills.fig": "شکل ۰۳ — ابزارها",
-      "skills.title": 'مهارت‌ها و فناوری‌ها',
+      "skills.title": "مهارت‌ها و فناوری‌ها",
       "skills.subtitle":
         "فناوری‌هایی که استفاده می‌کنم، تمرین می‌کنم و همچنان در حال یادگیری آن‌ها هستم.",
       "skills.python": "تسلط بالا · دارای گواهی پایتون",
@@ -290,10 +288,10 @@
       "project.chat":
         "پروژهٔ یک اپلیکیشن چت. برای مشاهدهٔ پیاده‌سازی و قابلیت‌های فعلی، مخزن آن را ببینید.",
       "projects.fig": "شکل ۰۴ — مخزن‌ها",
-      "projects.title": 'پروژه‌های من',
+      "projects.title": "پروژه‌های من",
       "projects.subtitle": "ابزارهایی که ساختم، از اسکنر تا اپ‌های چت و وب.",
       "contact.fig": "شکل ۰۵ — تماس",
-      "contact.title": 'در ارتباط باشیم',
+      "contact.title": "در ارتباط باشیم",
       "contact.subtitle":
         "از هر کدوم از راه‌های زیر می‌تونی باهام در ارتباط باشی.",
       "contact.email": "ایمیل",

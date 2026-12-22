@@ -5,6 +5,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "JetBrains Mono";
   src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2");
@@ -28,6 +29,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Vazirmatn";
   src: url("fonts/Vazirmatn%5Bwght%5D.woff2") format("woff2");
@@ -1077,6 +1079,7 @@ section {
     content-visibility: visible
   }
 }
+
 .navbar,
 .btn,
 .contact-cell,
@@ -1119,6 +1122,7 @@ section {
     border-color: var(--grid-strong)
   }
 }
+
 .proj-img {
   margin: 0 0 16px;
   background: var(--panel);
