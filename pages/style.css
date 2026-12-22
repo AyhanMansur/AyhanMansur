@@ -40,21 +40,21 @@
 
 :root {
   --nav-turquoise: rgba(3, 37, 39, 0.88);
-  --navy: #0a1c30;
-  --navy-2: #0d2440;
-  --panel: #0f2947;
-  --grid: rgba(125, 211, 252, 0.07);
-  --grid-strong: rgba(125, 211, 252, 0.16);
-  --ink: #eaf4fb;
-  --ink-dim: #8fb3d1;
-  --ink-faint: #4d6f8f;
-  --cyan: #7dd3fc;
-  --cyan-bright: #c3ecff;
+  --navy: #041e22;
+  --navy-2: #06282d;
+  --panel: #08333a;
+  --grid: rgba(94, 234, 212, 0.07);
+  --grid-strong: rgba(94, 234, 212, 0.16);
+  --ink: #e8faf8;
+  --ink-dim: #8ec9c3;
+  --ink-faint: #4c8580;
+  --cyan: #5eead4;
+  --cyan-bright: #99f6e4;
   --amber: #f4a261;
   --disp: 'Space Grotesk', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --mono-fa: 'Vazirmatn', Tahoma, sans-serif;
-  --nav-h: 64px;
+  --nav-h: 54px;
   --pad: 24px;
   --max: 1040px
 }
@@ -93,7 +93,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -webkit-overflow-scrolling: touch;
-  background-image: linear-gradient(rgba(15, 41, 71, .35), rgba(15, 41, 71, .35)), linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(8, 51, 58, .38), rgba(8, 51, 58, .38)), linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 100% 100%, 32px 32px, 32px 32px
 }
 
@@ -158,28 +158,35 @@ a {
 /* NAV */
 .navbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  max-width: var(--max);
+  margin: 0 auto;
   z-index: 1000;
   height: var(--nav-h);
-  background: var(--navy);
-  border-bottom: 1px solid var(--grid-strong);
-  transform: translateZ(0)
+  background: rgba(4, 30, 34, 0.92);
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  border-radius: 9999px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: none;
+  -webkit-transform: none;
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible
 }
 
 @media (max-width:800px) {
   .navbar {
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--nav-h);
-    padding-top: env(safe-area-inset-top)
+    top: max(8px, env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    height: 50px;
+    border-radius: 9999px
   }
 
   .navbar .container {
-    padding: 0 8px;
-    gap: 4px
+    padding: 0 8px 0 10px;
+    gap: 6px
   }
 
   .logo {
@@ -193,7 +200,7 @@ a {
   }
 
   .logo-text {
-    font-size: .86rem;
+    font-size: .92rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis
@@ -205,16 +212,16 @@ a {
 
   .lang-toggle {
     height: 32px;
-    padding: 0 12px;
-    font-size: .7rem
+    padding: 0 11px;
+    font-size: .68rem
   }
 }
 
 @media (min-width:800px) and (hover:hover) {
   .navbar {
-    background: var(--navy);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none
+    background: rgba(4, 30, 34, 0.84);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%)
   }
 }
 
@@ -223,7 +230,7 @@ a {
   align-items: center;
   justify-content: space-between;
   height: 100%;
-  padding: 0 var(--pad)
+  padding: 0 12px
 }
 
 .logo {
@@ -275,7 +282,7 @@ nav[aria-label="Main navigation"] {
 .nav-links {
   display: flex;
   list-style: none;
-  gap: 2px;
+  gap: 4px;
   align-items: center
 }
 
@@ -284,27 +291,30 @@ nav[aria-label="Main navigation"] {
   text-decoration: none;
   font-size: .72rem;
   font-weight: 600;
-  padding: 9px 13px;
+  padding: 7px 13px;
   text-transform: uppercase;
   letter-spacing: .08em;
   display: inline-flex;
   align-items: center;
-  border-bottom: 2px solid transparent;
-  transition: .2s
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  transition: color .2s, background-color .2s, border-color .2s
 }
 
 .nav-links a:hover {
-  color: var(--cyan);
-  border-color: var(--cyan)
+  color: var(--cyan-bright);
+  background: rgba(94, 234, 212, 0.12);
+  border-color: rgba(94, 234, 212, 0.28)
 }
 
 .lang-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  padding: 0 12px;
+  height: 34px;
+  padding: 0 14px;
   border: 1px solid var(--grid-strong);
+  border-radius: 9999px;
   background: transparent;
   color: var(--ink);
   font-family: var(--mono);
@@ -317,7 +327,7 @@ nav[aria-label="Main navigation"] {
 .lang-toggle:hover {
   border-color: var(--cyan);
   color: var(--cyan);
-  background: rgba(80, 138, 179, 0.1)
+  background: rgba(94, 234, 212, 0.1)
 }
 
 .nav-toggle {
@@ -326,16 +336,20 @@ nav[aria-label="Main navigation"] {
   gap: 5px;
   background: transparent;
   border: none;
-  padding: 8px;
-  min-width: 44px;
-  min-height: 44px;
+  border-radius: 50%;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   justify-content: center;
   align-items: center;
-  cursor: pointer
+  cursor: pointer;
+  transition: background-color .2s
 }
 
 .nav-toggle:hover {
-  background: rgba(80, 138, 179, 0.1)
+  background: rgba(94, 234, 212, 0.1)
 }
 
 .nav-toggle span {
@@ -373,16 +387,17 @@ nav[aria-label="Main navigation"] {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 80%;
-    max-width: 300px;
+    width: min(82%, 300px);
     height: 100svh;
-    background: var(--navy-2);
+    background: rgba(6, 40, 45, 0.96);
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 6px;
-    transition: right .3s cubic-bezier(.22, 1, .36, 1);
-    padding: 40px 24px;
-    border-left: 1px solid var(--grid-strong);
+    transition: right .3s cubic-bezier(.22, 1, .36, 1), left .3s cubic-bezier(.22, 1, .36, 1);
+    padding: calc(50px + 28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+    border-left: 1px solid rgba(94, 234, 212, 0.18);
+    border-radius: 24px 0 0 24px;
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.45);
     overflow-y: auto
   }
 
@@ -394,7 +409,9 @@ nav[aria-label="Main navigation"] {
     right: auto;
     left: -100%;
     border-left: none;
-    border-right: 1px solid var(--grid-strong)
+    border-right: 1px solid rgba(94, 234, 212, 0.18);
+    border-radius: 0 24px 24px 0;
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45)
   }
 
   html[dir="rtl"] .nav-links.open {
@@ -403,16 +420,22 @@ nav[aria-label="Main navigation"] {
 
   .nav-links a {
     font-size: .95rem;
-    padding: 14px 16px;
+    padding: 13px 16px;
+    min-height: 46px;
+    border-radius: 14px;
     width: 100%
   }
 
   .nav-toggle {
     display: flex;
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px
+  }
+
+  .nav-toggle span {
+    width: 20px
   }
 
   .nav-overlay.active {
@@ -651,7 +674,8 @@ nav[aria-label="Main navigation"] {
 
 .spec-sheet {
   border: 1px solid var(--grid-strong);
-  padding: 22px
+  padding: 22px;
+  background: rgba(8, 51, 58, .38)
 }
 
 .spec-sheet-title {
@@ -712,7 +736,7 @@ nav[aria-label="Main navigation"] {
   border: 1px solid var(--grid-strong);
   padding: 20px;
   min-height: 132px;
-  background: var(--panel)
+  background: rgba(8, 51, 58, .38)
 }
 
 .skill-card h3 {
@@ -754,7 +778,8 @@ nav[aria-label="Main navigation"] {
   position: relative;
   padding: 24px;
   display: flex;
-  flex-direction: column
+  flex-direction: column;
+  background: rgba(8, 51, 58, .38)
 }
 
 .proj::before,
@@ -814,6 +839,7 @@ nav[aria-label="Main navigation"] {
   font-size: .65rem;
   color: var(--ink-dim);
   border: 1px solid var(--grid-strong);
+  background: rgba(8, 51, 58, .38);
   padding: 3px 9px
 }
 
@@ -861,7 +887,7 @@ nav[aria-label="Main navigation"] {
 }
 
 .contact-cell {
-  background: var(--navy);
+  background: rgba(8, 51, 58, .38);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -960,13 +986,15 @@ nav[aria-label="Main navigation"] {
 
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1)
+  -webkit-transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 14px, 0);
+  transition: opacity .7s cubic-bezier(.16, 1, .3, 1), transform .7s cubic-bezier(.16, 1, .3, 1)
 }
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0)
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0)
 }
 
 @media (prefers-reduced-motion:reduce) {
@@ -1057,18 +1085,12 @@ select {
     background: inherit
   }
 }
-.reveal,
 .navbar,
 .btn,
 .contact-cell,
 .proj {
   -webkit-transform: none;
   transform: none
-}
-
-.reveal.visible {
-  -webkit-transform: translateY(0);
-  transform: translateY(0)
 }
 
 @media (hover:none) and (pointer:coarse) {
@@ -1079,7 +1101,7 @@ select {
   }
 
   .nav-links {
-    background: rgba(3, 37, 39, 0.96)
+    background: rgba(6, 40, 45, 0.96)
   }
 
   .btn:hover,
@@ -1114,8 +1136,8 @@ section.page-top {
 
 .nav-links a[aria-current="page"] {
   color: var(--cyan);
-  background: rgba(125, 211, 252, 0.12);
-  border-color: rgba(125, 211, 252, 0.28)
+  background: rgba(94, 234, 212, 0.12);
+  border-color: rgba(94, 234, 212, 0.28)
 }
 
 /* =====================================================================
@@ -1156,19 +1178,19 @@ section.page-top {
     -webkit-transform-style: flat !important;
   }
 
-  /* scroll-reveal off: content just visible */
-  .reveal,
-  .reveal.visible {
-    opacity: 1 !important;
-    -webkit-transform: none !important;
-    transform: none !important
+  /* soft GPU-composited scroll reveals on iOS */
+  .reveal {
+    transition: opacity .55s cubic-bezier(.16, 1, .3, 1), transform .55s cubic-bezier(.16, 1, .3, 1) !important
+  }
+
+  .back-to-top {
+    transition: opacity .35s cubic-bezier(.16, 1, .3, 1), transform .35s cubic-bezier(.16, 1, .3, 1) !important
   }
 
   /* remove forced GPU layers from content */
   .proj,
   .contact-cell,
-  .btn,
-  .back-to-top {
+  .btn {
     -webkit-transform: none !important;
     transform: none !important
   }
@@ -1186,5 +1208,46 @@ section.page-top {
 
   .nav-links {
     box-shadow: none !important
+  }
+
+  body.christmas::before {
+    display: none;
+    animation: none
+  }
+}
+
+/* ===== Christmas snow effect (gated by body.christmas — Dec 1 … Jan 31) ===== */
+body.christmas::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, .55), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(255, 255, 255, .4), transparent),
+    radial-gradient(1.5px 1.5px at 80% 20%, rgba(255, 255, 255, .5), transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%, rgba(255, 255, 255, .35), transparent),
+    radial-gradient(2px 2px at 90% 50%, rgba(255, 255, 255, .4), transparent),
+    radial-gradient(1px 1px at 10% 60%, rgba(255, 255, 255, .38), transparent);
+  background-size: 260px 260px;
+  background-repeat: repeat;
+  animation: xmas-snow-drift 12s linear infinite;
+  opacity: .35
+}
+
+@keyframes xmas-snow-drift {
+  from {
+    background-position: 0 -260px
+  }
+
+  to {
+    background-position: 80px 260px
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.christmas::before {
+    animation: none
   }
 }

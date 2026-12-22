@@ -1,6 +1,11 @@
 (function () {
   "use strict";
 
+  /* Christmas site-theme gate: active Dec 1 -> Jan 31, auto-reverts. */
+  (function xmasGate() {
+    var m = new Date().getMonth() + 1;
+    document.body.classList.toggle("christmas", m === 12 || m === 1);
+  })();
 
   const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
   const isLowPower = window.matchMedia(
@@ -114,7 +119,7 @@
     (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
 
   const reveals = document.querySelectorAll(".reveal");
-  if (!isIOS && "IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window) {
     const ro = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {
@@ -124,7 +129,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -20px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
     );
     reveals.forEach((el) => ro.observe(el));
   } else reveals.forEach((el) => el.classList.add("visible"));
