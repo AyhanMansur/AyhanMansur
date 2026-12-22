@@ -39,22 +39,22 @@
 }
 
 :root {
-  --nav-turquoise: rgba(10, 28, 48, 0.88);
-  --navy: #0a1c30;
-  --navy-2: #0d2440;
-  --panel: #0f2947;
-  --grid: rgba(125, 211, 252, 0.07);
-  --grid-strong: rgba(125, 211, 252, 0.16);
-  --ink: #eaf4fb;
-  --ink-dim: #8fb3d1;
-  --ink-faint: #4d6f8f;
-  --cyan: #7dd3fc;
-  --cyan-bright: #c3ecff;
+  --nav-turquoise: rgba(9, 43, 45, 0.96);
+  --navy: #041e22;
+  --navy-2: #06282d;
+  --panel: #08333a;
+  --grid: rgba(94, 234, 212, 0.07);
+  --grid-strong: rgba(94, 234, 212, 0.16);
+  --ink: #e8faf8;
+  --ink-dim: #8ec9c3;
+  --ink-faint: #4c8580;
+  --cyan: #5eead4;
+  --cyan-bright: #99f6e4;
   --amber: #f4a261;
   --disp: 'Space Grotesk', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --mono-fa: 'Vazirmatn', Tahoma, sans-serif;
-  --nav-h: 54px;
+  --nav-h: 64px;
   --pad: 24px;
   --max: 1040px;
 }
@@ -75,7 +75,7 @@ html {
   overflow-x: hidden;
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
-  overscroll-behavior-y: auto
+  overscroll-behavior-y: none
 }
 
 html[dir="rtl"] body,
@@ -85,19 +85,16 @@ html[dir="rtl"] .disp {
 
 body {
   font-family: var(--mono);
-  background-color: var(--navy);
-  background-image:
-    linear-gradient(rgba(15, 41, 71, .35), rgba(15, 41, 71, .35)),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px;
+  background: var(--navy);
   color: var(--ink);
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  -webkit-overflow-scrolling: touch
+  -webkit-overflow-scrolling: touch;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px
 }
 
 section {
@@ -119,7 +116,7 @@ a {
   max-width: var(--max);
   margin: 0 auto;
   padding: 0 var(--pad);
-  position: relative;
+  position: relative
 }
 
 .reg {
@@ -161,30 +158,22 @@ a {
 /* NAV */
 .navbar {
   position: fixed;
-  top: 12px;
-  left: 16px;
-  right: 16px;
-  max-width: var(--max);
-  margin: 0 auto;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
   height: var(--nav-h);
   background: var(--nav-turquoise);
-  border: 1px solid rgba(80, 138, 179, 0.22);
-  border-radius: 9999px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transform: none;
-  -webkit-transform: none;
-  -webkit-backface-visibility: visible;
-  backface-visibility: visible
+  border-bottom: 1px solid var(--grid-strong);
+  transform: translateZ(0)
 }
 
 @media (max-width:800px) {
   .navbar {
-    top: max(8px, env(safe-area-inset-top));
-    left: 10px;
-    right: 10px;
-    height: 50px;
-    border-radius: 9999px
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-h)
   }
 
   .navbar .container {
@@ -223,8 +212,8 @@ a {
 @media (min-width:800px) and (hover:hover) {
   .navbar {
     background: var(--nav-turquoise);
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%)
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px)
   }
 }
 
@@ -285,7 +274,7 @@ nav[aria-label="Main navigation"] {
 .nav-links {
   display: flex;
   list-style: none;
-  gap: 4px;
+  gap: 2px;
   align-items: center
 }
 
@@ -294,21 +283,19 @@ nav[aria-label="Main navigation"] {
   text-decoration: none;
   font-size: .72rem;
   font-weight: 600;
-  padding: 7px 13px;
+  padding: 9px 13px;
   text-transform: uppercase;
   letter-spacing: .08em;
   display: inline-flex;
   align-items: center;
-  border: 1px solid transparent;
-  border-radius: 9999px;
-  transition: color .2s, background-color .2s, border-color .2s
+  border-bottom: 2px solid transparent;
+  transition: .2s
 }
 
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
-  color: #508AB3;
-  background: rgba(80, 138, 179, 0.12);
-  border-color: rgba(80, 138, 179, 0.28)
+  color: var(--cyan);
+  border-color: var(--cyan)
 }
 
 .lang-toggle {
@@ -331,7 +318,7 @@ nav[aria-label="Main navigation"] {
 .lang-toggle:hover {
   border-color: var(--cyan);
   color: var(--cyan);
-  background: rgba(80, 138, 179, 0.1)
+  background: rgba(94, 234, 212, 0.1)
 }
 
 .nav-toggle {
@@ -353,7 +340,7 @@ nav[aria-label="Main navigation"] {
 }
 
 .nav-toggle:hover {
-  background: rgba(80, 138, 179, 0.1)
+  background: rgba(94, 234, 212, 0.1)
 }
 
 .nav-toggle span {
@@ -393,13 +380,13 @@ nav[aria-label="Main navigation"] {
     right: -100%;
     width: min(82%, 300px);
     height: 100svh;
-    background: rgba(3, 37, 39, 0.96);
+    background: rgba(6, 40, 45, 0.96);
     flex-direction: column;
     justify-content: flex-start;
     gap: 6px;
     transition: right .3s cubic-bezier(.22, 1, .36, 1), left .3s cubic-bezier(.22, 1, .36, 1);
     padding: calc(50px + 28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
-    border-left: 1px solid rgba(80, 138, 179, 0.18);
+    border-left: 1px solid rgba(94, 234, 212, 0.18);
     border-radius: 24px 0 0 24px;
     box-shadow: -12px 0 36px rgba(0, 0, 0, 0.45);
     overflow-y: auto
@@ -413,7 +400,7 @@ nav[aria-label="Main navigation"] {
     right: auto;
     left: -100%;
     border-left: none;
-    border-right: 1px solid rgba(80, 138, 179, 0.18);
+    border-right: 1px solid rgba(94, 234, 212, 0.18);
     border-radius: 0 24px 24px 0;
     box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45)
   }
@@ -623,7 +610,7 @@ nav[aria-label="Main navigation"] {
 
 .hero-social a:hover {
   color: var(--cyan);
-  background: rgba(80, 138, 179, .06)
+  background: rgba(125, 211, 252, .06)
 }
 
 /* SECTION HEADERS */
@@ -740,7 +727,7 @@ nav[aria-label="Main navigation"] {
   border: 1px solid var(--grid-strong);
   padding: 20px;
   min-height: 132px;
-  background: var(--nav-turquoise)
+  background: rgba(8, 51, 58, .38)
 }
 
 .skill-card h3 {
@@ -880,7 +867,7 @@ nav[aria-label="Main navigation"] {
 }
 
 .contact-cell:hover {
-  background: rgba(80, 138, 179, .04)
+  background: rgba(125, 211, 252, .04)
 }
 
 .contact-cell svg {
@@ -967,13 +954,15 @@ nav[aria-label="Main navigation"] {
 
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1)
+  -webkit-transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 14px, 0);
+  transition: opacity .7s cubic-bezier(.16, 1, .3, 1), transform .7s cubic-bezier(.16, 1, .3, 1)
 }
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0)
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0)
 }
 
 @media (prefers-reduced-motion:reduce) {
@@ -996,6 +985,7 @@ nav[aria-label="Main navigation"] {
   }
 }
 
+/* ===== iOS Safari scrolling optimizations ===== */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%
@@ -1003,7 +993,7 @@ html {
 
 body {
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: auto;
+  overscroll-behavior-y: none;
   padding-bottom: env(safe-area-inset-bottom)
 }
 
@@ -1016,9 +1006,10 @@ select {
   -webkit-tap-highlight-color: transparent
 }
 
+/* skip rendering of off-screen sections until they are near the viewport */
 section {
-  content-visibility: visible;
-  contain: none
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px
 }
 
 .hero {
@@ -1036,8 +1027,8 @@ section {
 }
 
 .nav-links {
-  -webkit-overflow-scrolling: auto;
-  overscroll-behavior: auto
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain
 }
 
 .back-to-top {
@@ -1053,8 +1044,8 @@ section {
 }
 
 .reveal {
-  -webkit-backface-visibility: visible;
-  backface-visibility: visible
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden
 }
 
 .proj,
@@ -1080,18 +1071,12 @@ section {
   }
 }
 
-.reveal,
 .navbar,
 .btn,
 .contact-cell,
 .proj {
   -webkit-transform: none;
   transform: none
-}
-
-.reveal.visible {
-  -webkit-transform: translateY(0);
-  transform: translateY(0)
 }
 
 @media (hover:none) {
@@ -1102,7 +1087,7 @@ section {
   }
 
   .nav-links {
-    background: rgba(3, 37, 39, 0.96)
+    background: rgba(6, 40, 45, 0.96)
   }
 
   .btn:hover,
@@ -1149,6 +1134,57 @@ section {
   object-fit: cover
 }
 
+body.christmas {
+  --nav-turquoise: rgba(9, 43, 45, 0.96);
+  --navy: #071d18;
+  --navy-2: #0b2a20;
+  --panel: #123729;
+  --grid: rgba(255, 250, 242, 0.06);
+  --grid-strong: rgba(255, 250, 242, 0.16);
+  --ink: #fffaf2;
+  --ink-dim: #d8eddb;
+  --ink-faint: #95b99c;
+  --cyan: #5eead4;
+  --cyan-bright: #c8fff4;
+  --amber: #f4a261;
+  --christmas-red: #d84a45;
+  --christmas-green: #6ee7a8;
+  --christmas-green-bright: #b6ffd0
+}
+
+body.christmas .navbar,
+body.christmas .nav-links {
+  background: var(--nav-turquoise);
+  border-color: rgba(216, 74, 69, 0.42)
+}
+
+body.christmas .nav-links a:hover,
+body.christmas .nav-links a[aria-current="page"] {
+  color: #fffaf2;
+  background: rgba(216, 74, 69, 0.16);
+  border-color: rgba(216, 74, 69, 0.38)
+}
+
+body.christmas .footer .heart,
+body.christmas .accent,
+body.christmas .proj-tag {
+  color: var(--christmas-red)
+}
+
+body.christmas .btn-primary,
+body.christmas .lang-toggle[aria-pressed="true"] {
+  color: var(--navy);
+  background: #f4a261;
+  border-color: #f4a261
+}
+
+body.christmas .proj::before,
+body.christmas .proj::after,
+body.christmas .contact-cell::before,
+body.christmas .contact-cell::after {
+  border-color: var(--christmas-green)
+}
+
 body.christmas::before {
   content: "";
   position: fixed;
@@ -1179,12 +1215,6 @@ body.christmas::before {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body.christmas::before {
-    animation: none
-  }
-}
-
 /* =====================================================================
    iOS-ONLY LEAN SCROLL MODE (iOS WebKit only: desktop/Android untouched)
    Keeps native momentum scrolling at 60/120fps without repaint stutter.
@@ -1204,7 +1234,7 @@ body.christmas::before {
     overflow: visible;
     overscroll-behavior: auto;
     background-image:
-      linear-gradient(rgba(15, 41, 71, .35), rgba(15, 41, 71, .35)),
+      linear-gradient(rgba(8, 51, 58, .38), rgba(8, 51, 58, .38)),
       linear-gradient(var(--grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 100% 100%, 32px 32px, 32px 32px;
@@ -1222,17 +1252,17 @@ body.christmas::before {
     -webkit-transform-style: flat !important
   }
 
-  .reveal,
-  .reveal.visible {
-    opacity: 1 !important;
-    -webkit-transform: none !important;
-    transform: none !important
+  .reveal {
+    transition: opacity .55s cubic-bezier(.16, 1, .3, 1), transform .55s cubic-bezier(.16, 1, .3, 1) !important
+  }
+
+  .back-to-top {
+    transition: opacity .35s cubic-bezier(.16, 1, .3, 1), transform .35s cubic-bezier(.16, 1, .3, 1) !important
   }
 
   .proj,
   .contact-cell,
-  .btn,
-  .back-to-top {
+  .btn {
     -webkit-transform: none !important;
     transform: none !important
   }
@@ -1252,14 +1282,14 @@ body.christmas::before {
   }
 
   body.christmas::before {
+    display: block;
     animation: xmas-snow-drift 12s linear infinite !important;
     will-change: background-position
   }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    body.christmas::before {
-      animation: none !important;
-      will-change: auto
-    }
+@media (prefers-reduced-motion: reduce) {
+  body.christmas::before {
+    animation: none
   }
 }
