@@ -1,5 +1,13 @@
 /* ===== AyhanX Live Activity — built on the portfolio's existing tokens (style.css :root) ===== */
 .la {
+  --gh: #7dd3fc;
+  --tg: #7dd3fc;
+  --xx: #eaf4fb;
+  --ig: #f4a261;
+  --ok: #7dd3fc;
+}
+
+body.christmas .la {
   --gh: #45d8a9;
   --tg: #5eead4;
   --xx: #fffaf2;
@@ -22,7 +30,7 @@
   padding: 10px 14px;
   margin-bottom: 20px;
   border: 1px solid var(--grid-strong);
-  background: rgba(8, 51, 58, .38);
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
   font-size: .74rem;
   color: var(--ink-dim);
   min-height: 52px
@@ -122,7 +130,7 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--grid-strong);
-  background: rgba(8, 51, 58, .38);
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
   padding: 18px 18px 16px;
   min-width: 0;
   transition: border-color .2s, background .2s
@@ -131,7 +139,7 @@
 .la-card:hover,
 .la-card:focus-within {
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  background: rgba(8, 51, 58, .55)
+  background: color-mix(in srgb, var(--panel) 82%, transparent)
 }
 
 .la-card::before,
@@ -408,7 +416,7 @@ a.la-tag:hover {
   flex-shrink: 0;
   border: 1px solid rgba(125, 211, 252, .1);
   border-radius: 2px;
-  background: rgba(8, 51, 58, .55);
+  background: color-mix(in srgb, var(--panel) 82%, transparent);
   transition: transform .15s;
 }
 
@@ -418,7 +426,7 @@ a.la-tag:hover {
 
 /* 5 intensity levels */
 .la-contrib-col i.lv0 {
-  background: rgba(8, 51, 58, .55)
+  background: color-mix(in srgb, var(--panel) 82%, transparent)
 }
 
 .la-contrib-col i.lv1 {
@@ -443,7 +451,7 @@ a.la-tag:hover {
 }
 
 .la-contrib-legend i.lv0 {
-  background: rgba(8, 51, 58, .55)
+  background: color-mix(in srgb, var(--panel) 82%, transparent)
 }
 
 .la-contrib-legend i.lv1 {

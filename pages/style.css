@@ -39,17 +39,17 @@
 }
 
 :root {
-  --nav-turquoise: rgba(9, 43, 45, 0.96);
-  --navy: #092b2d;
-  --navy-2: #0d3835;
-  --panel: #12453f;
-  --grid: rgba(94, 234, 212, 0.08);
-  --grid-strong: rgba(94, 234, 212, 0.18);
-  --ink: #fffaf2;
-  --ink-dim: #b8ddd5;
-  --ink-faint: #77a89f;
-  --cyan: #5eead4;
-  --cyan-bright: #c8fff4;
+  --nav-turquoise: rgba(8, 34, 58, 0.96);
+  --navy: #0a1c30;
+  --navy-2: #0d2440;
+  --panel: #0f2947;
+  --grid: rgba(125, 211, 252, 0.07);
+  --grid-strong: rgba(125, 211, 252, 0.16);
+  --ink: #eaf4fb;
+  --ink-dim: #8fb3d1;
+  --ink-faint: #4d6f8f;
+  --cyan: #7dd3fc;
+  --cyan-bright: #c3ecff;
   --amber: #f4a261;
   --disp: 'Space Grotesk', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -93,7 +93,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -webkit-overflow-scrolling: touch;
-  background-image: linear-gradient(rgba(8, 51, 58, .38), rgba(8, 51, 58, .38)), linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-image: linear-gradient(color-mix(in srgb, var(--navy-2) 62%, transparent), color-mix(in srgb, var(--navy-2) 62%, transparent)), linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 100% 100%, 32px 32px, 32px 32px
 }
 
@@ -669,7 +669,7 @@ nav[aria-label="Main navigation"] {
 .spec-sheet {
   border: 1px solid var(--grid-strong);
   padding: 22px;
-  background: rgba(8, 51, 58, .38)
+  background: color-mix(in srgb, var(--panel) 72%, transparent)
 }
 
 .spec-sheet-title {
@@ -730,7 +730,7 @@ nav[aria-label="Main navigation"] {
   border: 1px solid var(--grid-strong);
   padding: 20px;
   min-height: 132px;
-  background: rgba(8, 51, 58, .38)
+  background: var(--panel)
 }
 
 .skill-card h3 {
@@ -773,7 +773,7 @@ nav[aria-label="Main navigation"] {
   padding: 24px;
   display: flex;
   flex-direction: column;
-  background: rgba(8, 51, 58, .38)
+  background: color-mix(in srgb, var(--panel) 72%, transparent)
 }
 
 .proj::before,
@@ -833,7 +833,7 @@ nav[aria-label="Main navigation"] {
   font-size: .65rem;
   color: var(--ink-dim);
   border: 1px solid var(--grid-strong);
-  background: rgba(8, 51, 58, .38);
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
   padding: 3px 9px
 }
 
@@ -881,7 +881,7 @@ nav[aria-label="Main navigation"] {
 }
 
 .contact-cell {
-  background: rgba(8, 51, 58, .38);
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -1095,7 +1095,7 @@ select {
   }
 
   .nav-links {
-    background: rgba(6, 40, 45, 0.96)
+    background: var(--nav-turquoise)
   }
 
   .btn:hover,
@@ -1131,6 +1131,22 @@ section.page-top {
 .nav-links a[aria-current="page"] {
   color: var(--cyan);
   border-color: var(--cyan)
+}
+
+body[data-theme="default"]:not(.christmas),
+body:not(.christmas) {
+  --nav-turquoise: rgba(8, 34, 58, 0.96);
+  --navy: #0a1c30;
+  --navy-2: #0d2440;
+  --panel: #0f2947;
+  --grid: rgba(125, 211, 252, 0.07);
+  --grid-strong: rgba(125, 211, 252, 0.16);
+  --ink: #eaf4fb;
+  --ink-dim: #8fb3d1;
+  --ink-faint: #4d6f8f;
+  --cyan: #7dd3fc;
+  --cyan-bright: #c3ecff;
+  --amber: #f4a261;
 }
 
 body.christmas {
@@ -1205,7 +1221,7 @@ body.christmas .contact-cell::after {
     overscroll-behavior: auto;
     padding-bottom: 0;
     background-image:
-      linear-gradient(rgba(8, 51, 58, .38), rgba(8, 51, 58, .38)),
+      linear-gradient(color-mix(in srgb, var(--navy-2) 62%, transparent), color-mix(in srgb, var(--navy-2) 62%, transparent)),
       linear-gradient(var(--grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 100% 100%, 32px 32px, 32px 32px;

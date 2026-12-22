@@ -30,6 +30,7 @@
     var christmasEnabled =
       inSeason && (mode === "christmas" || (mode !== "default"));
     document.body.classList.toggle("christmas", christmasEnabled);
+    document.body.dataset.theme = christmasEnabled ? "christmas" : "default";
 
     var themeToggle = document.getElementById("themeToggle");
     if (themeToggle) {

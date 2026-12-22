@@ -39,7 +39,7 @@
 }
 
 :root {
-  --nav-turquoise: rgba(3, 37, 39, 0.88);
+  --nav-turquoise: rgba(8, 34, 58, 0.96);
   --navy: #0a1c30;
   --navy-2: #0d2440;
   --panel: #0f2947;
@@ -396,7 +396,7 @@ nav[aria-label="Main navigation"] {
     right: -100%;
     width: min(82%, 300px);
     height: 100svh;
-    background: rgba(3, 37, 39, 0.96);
+    background: var(--nav-turquoise);
     flex-direction: column;
     justify-content: flex-start;
     gap: 6px;
@@ -743,7 +743,7 @@ nav[aria-label="Main navigation"] {
   border: 1px solid var(--grid-strong);
   padding: 20px;
   min-height: 132px;
-  background: var(--nav-turquoise)
+  background: var(--panel)
 }
 
 .skill-card h3 {
@@ -1105,7 +1105,7 @@ section {
   }
 
   .nav-links {
-    background: rgba(3, 37, 39, 0.96)
+    background: var(--nav-turquoise)
   }
 
   .btn:hover,
@@ -1152,7 +1152,24 @@ section {
   object-fit: cover
 }
 
+body[data-theme="default"]:not(.christmas),
+body:not(.christmas) {
+  --nav-turquoise: rgba(8, 34, 58, 0.96);
+  --navy: #0a1c30;
+  --navy-2: #0d2440;
+  --panel: #0f2947;
+  --grid: rgba(125, 211, 252, 0.07);
+  --grid-strong: rgba(125, 211, 252, 0.16);
+  --ink: #eaf4fb;
+  --ink-dim: #8fb3d1;
+  --ink-faint: #4d6f8f;
+  --cyan: #7dd3fc;
+  --cyan-bright: #c3ecff;
+  --amber: #f4a261;
+}
+
 body.christmas {
+  --nav-turquoise: rgba(9, 43, 45, 0.96);
   --navy: #0b1a12;
   --navy-2: #0e2417;
   --panel: #123020;
