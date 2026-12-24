@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://digital.ayhandevlopper.kdns.fr/sitemap.xml
