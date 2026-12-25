@@ -240,6 +240,7 @@
         "I build practical software projects with Python and web technologies, from automation tools and terminal applications to responsive websites and AI-powered utilities.",
       "hero.viewProjects": "View projects",
       "hero.hireMe": "Hire me",
+      "hero.playSnake": "Play Snake",
       "about.fig": "Fig. 01 — Profile",
       "about.title":
         'Python &amp; Frontend Developer',
@@ -316,6 +317,7 @@
       "hero.description":
         "با Python و فناوری‌های وب پروژه‌های کاربردی می‌سازم؛ از ابزارهای اتوماسیون و برنامه‌های ترمینالی تا وب‌سایت‌های واکنش‌گرا و ابزارهای مجهز به هوش مصنوعی.",
       "hero.viewProjects": "مشاهده پروژه‌ها",
+      "hero.playSnake": "بازی اژدها",
       "hero.hireMe": "ارتباط با من",
       "about.fig": "شکل ۰۱ — پروفایل",
       "about.title":
