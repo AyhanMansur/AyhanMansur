@@ -741,23 +741,25 @@
         );
       }),
     );
-    moreWrap.replaceChildren(
-      rows.length > 8
-        ? h(
-            "button",
-            {
-              type: "button",
-              class: "la-btn la-more",
-              "aria-expanded": String(state.expanded),
-              onclick: () => {
-                state.expanded = !state.expanded;
-                renderTimeline();
-              },
+    if (rows.length > 8) {
+      moreWrap.replaceChildren(
+        h(
+          "button",
+          {
+            type: "button",
+            class: "la-btn la-more",
+            "aria-expanded": String(state.expanded),
+            onclick: () => {
+              state.expanded = !state.expanded;
+              renderTimeline();
             },
-            state.expanded ? t("less") : t("more"),
-          )
-        : null,
-    );
+          },
+          state.expanded ? t("less") : t("more"),
+        ),
+      );
+    } else {
+      moreWrap.replaceChildren();
+    }
   }
 
   function renderAll() {
