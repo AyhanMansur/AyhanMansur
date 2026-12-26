@@ -231,7 +231,7 @@
       "nav.skills": "Skills",
       "nav.projects": "Projects",
       "nav.contact": "Contact",
-      "nav.snake": "Snake",
+      "nav.snake": "Games",
       "snake.fig": "Fig. 06 — Play",
       "snake.title": 'Snake <span class="accent">Game</span>',
       "snake.subtitle": "Classic arcade gameplay — eat, grow, and survive the walls.",
@@ -240,7 +240,7 @@
         "I build practical software projects with Python and web technologies, from automation tools and terminal applications to responsive websites and AI-powered utilities.",
       "hero.viewProjects": "View projects",
       "hero.hireMe": "Hire me",
-      "hero.playSnake": "Play Snake",
+      "hero.playSnake": "Play Game",
       "about.fig": "Fig. 01 — Profile",
       "about.title":
         'Python &amp; Frontend Developer',
@@ -309,7 +309,7 @@
       "nav.skills": "مهارت‌ها",
       "nav.projects": "پروژه‌ها",
       "nav.contact": "تماس",
-      "nav.snake": "اژدها",
+      "nav.snake": "بازی‌ها",
       "snake.fig": "شکل ۰۶ — بازی",
       "snake.title": 'بازی <span class="accent">اژدها</span>',
       "snake.subtitle": "بازی آرکید کلاسیک — غذا بخور، بزرگ شو و از دیوارها نزن.",
@@ -317,7 +317,7 @@
       "hero.description":
         "با Python و فناوری‌های وب پروژه‌های کاربردی می‌سازم؛ از ابزارهای اتوماسیون و برنامه‌های ترمینالی تا وب‌سایت‌های واکنش‌گرا و ابزارهای مجهز به هوش مصنوعی.",
       "hero.viewProjects": "مشاهده پروژه‌ها",
-      "hero.playSnake": "بازی اژدها",
+      "hero.playSnake": "بازی",
       "hero.hireMe": "ارتباط با من",
       "about.fig": "شکل ۰۱ — پروفایل",
       "about.title":

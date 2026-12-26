@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#071d18" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="google-site-verification" content="1WjCswR-TIQTldgAcU7cq_a2DlWhkwF0Eq2jowY_nGY" />
+<title>Games | Ayhan Mansur</title>
+<meta name="description" content="Play browser games built for the Ayhan Mansur website, with score, best record, and touch controls." />
+<meta name="robots" content="index, follow" />
+<link rel="icon" href="../AyhanMansur.webp" />
+<link rel="apple-touch-icon" href="../AyhanMansur.webp" />
+<link rel="preload" href="../fonts/SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="preload" href="../fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../fonts/Vazirmatn%5Bwght%5D.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/style.css?v=29">
+</head>
+<body data-page="games">
+<div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+<header class="navbar" role="banner">
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="Ayhan Mansur home">
+      <img class="logo-img" src="../AyhanMansur.webp" alt="Ayhan Mansur logo" width="32" height="32" />
+      <span class="logo-text">Ayhan Mansur</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="skills.html" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="games.html" aria-current="page" data-i18n="nav.snake">Games</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to default theme" aria-pressed="true" hidden>Default</button>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">FA</button>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<section id="games" class="reg page-top" aria-label="Games section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="fig-num" data-i18n="snake.fig">Fig. 06 — Play</span>
+      <h2 class="sec-title" data-i18n-html="games.title">Game <span class="accent">Section</span></h2>
+      <p class="sec-desc" data-i18n="snake.subtitle">Classic arcade gameplay — eat, grow, and survive the walls.</p>
+    </div>
+    <div class="snake-wrap reveal">
+      <div class="snake-hud">
+        <div class="snake-stat">
+          <span class="snake-stat-label" data-i18n="snake.score">Score</span>
+          <span class="snake-stat-value" id="snakeScore">0</span>
+        </div>
+        <div class="snake-stat">
+          <span class="snake-stat-label" data-i18n="snake.best">Best</span>
+          <span class="snake-stat-value" id="snakeBest">0</span>
+        </div>
+        <div class="snake-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="snakePause" data-i18n="snake.pause">Pause</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="snakeRestart" data-i18n="snake.restart">Restart</button>
+        </div>
+      </div>
+      <div class="snake-board">
+        <canvas id="gamesCanvas" width="480" height="480" role="img" aria-label="Game board"></canvas>
+        <div class="snake-overlay" id="snakeOverlay">
+          <h3 id="snakeOverlayTitle" data-i18n="snake.start">Press an arrow key to start</h3>
+          <p id="snakeOverlayText" data-i18n="snake.hint">Arrow keys / WASD to move · Space to pause · R to restart</p>
+          <button type="button" class="btn btn-primary btn-sm" id="snakeStart" data-i18n="snake.play">Play</button>
+        </div>
+      </div>
+      <div class="snake-dpad" aria-label="Touch controls">
+        <div class="snake-dpad-row">
+          <button type="button" class="snake-dpad-btn" data-dir="up" aria-label="Up">▲</button>
+        </div>
+        <div class="snake-dpad-row">
+          <button type="button" class="snake-dpad-btn" data-dir="left" aria-label="Left">◀</button>
+          <button type="button" class="snake-dpad-btn" data-dir="down" aria-label="Down">▼</button>
+          <button type="button" class="snake-dpad-btn" data-dir="right" aria-label="Right">▶</button>
+        </div>
+      </div>
+      <p class="snake-keynote" data-i18n="snake.keys">Move with Arrow keys or WASD · Space pauses · R restarts</p>
+    </div>
+  </div>
+</section>
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <p data-i18n-html="footer.text">&copy; 2026 Ayhan Mansur. Built with <span class="heart">&hearts;</span> and code.</p>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <script src="script.js?v=12" defer></script>
+  <script src="snake.js?v=1" defer></script>
+
+  <!-- Second game: Duck Dodge -->
+  <section id="duck" class="reg page-top" aria-label="Duck game section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="fig-num">Fig. 07 — Dodge</span>
+        <h2 class="sec-title">Duck <span class="accent">Dodge</span></h2>
+        <p class="sec-desc">Avoid the falling blocks. Collect points by reaching the top.</p>
+      </div>
+      <div class="duck-wrap reveal">
+        <div class="duck-hud">
+          <div class="duck-stat">
+            <span class="duck-stat-label">Score</span>
+            <span class="duck-stat-value" id="duckScore">0</span>
+          </div>
+          <div class="duck-stat">
+            <span class="duck-stat-label">Best</span>
+            <span class="duck-stat-value" id="duckBest">0</span>
+          </div>
+          <div class="duck-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="duckPause">Pause</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="duckRestart">Restart</button>
+          </div>
+        </div>
+        <div class="duck-board">
+          <canvas id="duckCanvas" width="480" height="360" role="img" aria-label="Duck game board"></canvas>
+          <div class="duck-overlay" id="duckOverlay">
+            <h3 id="duckOverlayTitle">Tap to start</h3>
+            <p id="duckOverlayText">Use arrow keys or swipe to move · Space pauses · R restarts</p>
+            <button type="button" class="btn btn-primary btn-sm" id="duckStart">Play</button>
+          </div>
+        </div>
+        <div class="duck-dpad" aria-label="Touch controls">
+          <div class="duck-dpad-row">
+            <button type="button" class="duck-dpad-btn" data-dir="up" aria-label="Up">▲</button>
+          </div>
+          <div class="duck-dpad-row">
+            <button type="button" class="duck-dpad-btn" data-dir="left" aria-label="Left">◀</button>
+            <button type="button" class="duck-dpad-btn" data-dir="down" aria-label="Down">▼</button>
+            <button type="button" class="duck-dpad-btn" data-dir="right" aria-label="Right">▶</button>
+          </div>
+        </div>
+        <p class="duck-keynote">Move with Arrow keys or WASD · Space pauses · R restarts</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      "use strict";
+      var canvas = document.getElementById("duckCanvas");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      var COLS = 20;
+      var ROWS = 15;
+      var CELL_W = canvas.width / COLS;
+      var CELL_H = canvas.height / ROWS;
+      var duck = { x: 5, y: ROWS - 1 };
+      var dir = { x: 0, y: 0 };
+      var queuedDir = { x: 0, y: 0 };
+      var obstacles = [];
+      var score = 0;
+      var best = 0;
+      var BEST_KEY = "duck-best-score";
+      var state = "idle";
+      var gameInterval = null;
+
+      var i18n = {
+        en: {
+          start: "Tap to start",
+          hint: "Use arrow keys or swipe to move",
+          paused: "Paused",
+          gameOver: "Game over",
+          newRecord: "New best score!",
+          play: "Play",
+          score: "Score",
+          best: "Best",
+          pause: "Pause",
+          resume: "Resume",
+          retry: "Try again",
+          up: "Up",
+          down: "Down",
+          left: "Left",
+          right: "Right"
+        },
+        fa: {
+          start: "برای شروع کلیک کنید",
+          hint: "با کلیدها یا لغزش حرکت دهید",
+          paused: "متوقف شده",
+          gameOver: "بازی تمام شد",
+          newRecord: "ب récord جدید!",
+          play: "بازی",
+          score: "امتیاز",
+          best: "بهترین",
+          pause: "توقف",
+          resume: "بازگشت",
+          retry: "تلاش دوباره",
+          up: "بالا",
+          down: "پایین",
+          left: "چپ",
+          right: "راست"
+        }
+      };
+      var currentLang = "en";
+
+      function t(key) {
+        var d = i18n[currentLang] || i18n.en;
+        return d[key] !== undefined ? d[key] : i18n.en[key];
+      }
+
+      function readBest() {
+        try { return parseInt(localStorage.getItem(BEST_KEY) || "0", 10); } catch (e) { return 0; }
+      }
+      function writeBest(v) {
+        try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) {}
+      }
+      best = readBest();
+
+      function initObstacles() {
+        obstacles = [];
+        var used = [];
+        for (var i = 0; i < 5; i++) {
+          var x = Math.floor(Math.random() * (COLS - 4)) + 2;
+          var y = Math.floor(Math.random() * (ROWS - 4)) + 1;
+          if (used.indexOf(x + "," + y) === -1) {
+            obstacles.push({ x: x, y: y });
+            used.push(x + "," + y);
+          }
+        }
+      }
+
+      function resetGame() {
+        duck = { x: 5, y: ROWS - 1 };
+        dir = { x: 0, y: 0 };
+        queuedDir = { x: 0, y: 0 };
+        score = 0;
+        initObstacles();
+        updateHUD();
+        if (gameInterval) clearInterval(gameInterval);
+        gameInterval = setInterval(gameLoop, 50);
+      }
+
+      function updateHUD() {
+        var elScore = document.getElementById("duckScore");
+        var elBest = document.getElementById("duckBest");
+        if (elScore) elScore.textContent = String(score);
+        if (elBest) elBest.textContent = String(best);
+      }
+
+      function draw() {
+        var w = canvas.width;
+        var h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#0a1c30";
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.07)";
+        ctx.lineWidth = 1;
+        for (var gx = 1; gx < COLS; gx++) {
+          ctx.beginPath();
+          ctx.moveTo(gx * CELL_W + 0.5, 0);
+          ctx.lineTo(gx * CELL_W + 0.5, h);
+          ctx.stroke();
+        }
+        for (var gy = 1; gy < ROWS; gy++) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy * CELL_H + 0.5);
+          ctx.lineTo(w, gy * CELL_H + 0.5);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#f4a261";
+        ctx.beginPath();
+        ctx.arc(
+          duck.x * CELL_W + CELL_W / 2,
+          duck.y * CELL_H + CELL_H / 2,
+          CELL_W * 0.3,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        ctx.fillStyle = "#e74c3c";
+        for (var i = 0; i < obstacles.length; i++) {
+          var obs = obstacles[i];
+          ctx.fillRect(obs.x * CELL_W + 1, obs.y * CELL_H + 1, CELL_W - 2, CELL_H - 2);
+        }
+      }
+
+      function gameLoop() {
+        if (dir.x !== 0 || dir.y !== 0) {
+          duck.x += dir.x;
+          duck.y += dir.y;
+        }
+        if (duck.x < 0) duck.x = 0;
+        if (duck.x >= COLS) duck.x = COLS - 1;
+        if (duck.y < 0) duck.y = 0;
+        if (duck.y >= ROWS) duck.y = ROWS - 1;
+        for (var i = 0; i < obstacles.length; i++) {
+          var obs = obstacles[i];
+          if (duck.x === obs.x && duck.y === obs.y) {
+            gameOver();
+            return;
+          }
+        }
+        if (duck.y <= 2) {
+          score++;
+          updateHUD();
+          duck.y = ROWS - 1;
+        }
+        draw();
+      }
+
+      function setOverlay(mode) {
+        if (!els.overlay) return;
+        var title =
+          mode === "over" ? t("gameOver") : mode === "paused" ? t("paused") : t("start");
+        if (mode === "over" && score > 0 && score >= best) {
+          title = title + " — " + t("newRecord");
+        }
+        els.overlayTitle.textContent = title;
+        els.overlayText.textContent = t("hint");
+        if (els.start) {
+          els.start.textContent =
+            mode === "paused" ? t("resume") : mode === "over" ? t("retry") : t("play");
+        }
+        if (els.pause) {
+          els.pause.textContent = mode === "paused" ? t("resume") : t("pause");
+        }
+        var show = mode !== "running";
+        els.overlay.style.display = show ? "flex" : "none";
+      }
+
+      function startGame() {
+        resetGame();
+        state = "running";
+        draw();
+        setOverlay("running");
+      }
+
+      function pauseGame() {
+        if (state !== "running") return;
+        state = "paused";
+        if (gameInterval) clearInterval(gameInterval);
+        gameInterval = null;
+        setOverlay("paused");
+      }
+
+      function resumeGame() {
+        if (state !== "paused") return;
+        state = "running";
+        if (!gameInterval) gameInterval = setInterval(gameLoop, 50);
+        setOverlay("running");
+      }
+
+      function gameOver() {
+        state = "over";
+        if (gameInterval) clearInterval(gameInterval);
+        gameInterval = null;
+        draw();
+        setOverlay("over");
+        if (score > best) {
+          best = score;
+          writeBest(best);
+          updateHUD();
+        }
+      }
+
+      function queueDirection(x, y) {
+        if (x === -dir.x && y === -dir.y) return;
+        queuedDir = { x: x, y: y };
+        if (state === "idle") startGame();
+      }
+
+      var els = {
+        score: document.getElementById("duckScore"),
+        best: document.getElementById("duckBest"),
+        overlay: document.getElementById("duckOverlay"),
+        overlayTitle: document.getElementById("duckOverlayTitle"),
+        overlayText: document.getElementById("duckOverlayText"),
+        start: document.getElementById("duckStart"),
+        pause: document.getElementById("duckPause"),
+        restart: document.getElementById("duckRestart")
+      };
+
+      document.addEventListener("keydown", function (e) {
+        var k = e.key;
+        var handled = true;
+        if (k === "ArrowUp" || k === "w" || k === "W") queueDirection(0, -1);
+        else if (k === "ArrowDown" || k === "s" || k === "S") queueDirection(0, 1);
+        else if (k === "ArrowLeft" || k === "a" || k === "A") queueDirection(-1, 0);
+        else if (k === "ArrowRight" || k === "d" || k === "D") queueDirection(1, 0);
+        else if (k === " " || k === "p" || k === "P") {
+          if (state === "running") pauseGame();
+          else if (state === "paused") resumeGame();
+          else startGame();
+        } else if (k === "r" || k === "R") {
+          startGame();
+        } else {
+          handled = false;
+        }
+        if (handled) e.preventDefault();
+      });
+
+      var touchStart = null;
+      canvas.addEventListener("touchstart", function (e) {
+        touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }, { passive: true });
+      canvas.addEventListener("touchend", function (e) {
+        if (!touchStart) return;
+        var t0 = e.changedTouches[0];
+        var dx = t0.clientX - touchStart.x;
+        var dy = t0.clientY - touchStart.y;
+        if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+        if (Math.abs(dx) > Math.abs(dy)) queueDirection(dx > 0 ? 1 : -1, 0);
+        else queueDirection(0, dy > 0 ? 1 : -1);
+        touchStart = null;
+      }, { passive: true });
+
+      if (els.start)
+        els.start.addEventListener("click", function () {
+          if (state === "paused") resumeGame();
+          else startGame();
+          this.blur();
+        });
+      if (els.pause)
+        els.pause.addEventListener("click", function () {
+          if (state === "running") pauseGame();
+          else if (state === "paused") resumeGame();
+          else startGame();
+          this.blur();
+        });
+      if (els.restart)
+        els.restart.addEventListener("click", function () {
+          startGame();
+          this.blur();
+        });
+
+      function applyLang() {
+        currentLang =
+          document.documentElement.getAttribute("lang") === "fa" ? "fa" : "en";
+        if (state === "idle") setOverlay("idle");
+        else if (state === "over") setOverlay("over");
+        else if (state === "paused") setOverlay("paused");
+        updateHUD();
+      }
+      var langObserver = new MutationObserver(applyLang);
+      langObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"]
+      });
+
+      resetGame();
+      draw();
+      applyLang();
+    })();
+  </script>
+
+</body>
+</html>

@@ -1323,3 +1323,107 @@ body.christmas::before {
     animation: none
   }
 }
+/* --- Duck dodge game --- */
+.duck-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-6);
+  padding: var(--spacing-6) 0;
+}
+.duck-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+  justify-content: space-between;
+  align-items: center;
+}
+.duck-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+.duck-stat-label {
+  font-size: 0.875rem;
+  color: var(--color-muted, #9299a8);
+}
+.duck-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text, #f4f5f7);
+}
+.duck-actions {
+  display: flex;
+  gap: var(--spacing-2);
+}
+.duck-board {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.duck-board canvas {
+  display: block;
+  border-radius: var(--radius-medium);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  background: #0a1c30;
+}
+.duck-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: var(--spacing-3);
+  background: rgba(10, 28, 48, 0.85);
+  border-radius: var(--radius-medium);
+  padding: var(--spacing-8);
+}
+.duck-overlay h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--color-text, #f4f5f7);
+}
+.duck-overlay p {
+  margin: 0;
+  color: var(--color-muted, #9299a8);
+  font-size: 0.9rem;
+}
+.duck-dpad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  align-items: center;
+}
+.duck-dpad-row {
+  display: flex;
+  gap: var(--spacing-3);
+}
+.duck-dpad-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-medium);
+  border: none;
+  background: var(--color-surface, #141821);
+  color: var(--color-text, #f4f5f7);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.duck-dpad-btn:active {
+  background: var(--color-primary, #7c5cff);
+}
+.duck-keynote {
+  margin-top: var(--spacing-3);
+  color: var(--color-muted, #9299a8);
+  font-size: 0.875rem;
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .duck-wrap {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-8);
+  }
+  .duck-hud {
+    gap: var(--spacing-8);
+  }
+}
