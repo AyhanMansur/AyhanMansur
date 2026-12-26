@@ -7,18 +7,25 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="format-detection" content="telephone=no" />
-<meta name="google-site-verification" content="1WjCswR-TIQTldgAcU7cq_a2DlWhkwF0Eq2jowY_nGY" />
-<title>Snake Game | Ayhan Mansur</title>
-<meta name="description" content="Play Snake — a classic arcade game built for the Ayhan Mansur website, with score, best record, and touch controls." />
+<meta name="google-site-verification" content="1WjCswR-TIQTldgAcU7cq_a2DlWhkwF0Eq2jowY_nGY" /><title>Snake Game | Ayhan Mansur</title>
+<meta name="description" content="Play Snake - a classic arcade game on the Ayhan Mansur website, with score, best record, and touch controls." />
 <meta name="robots" content="index, follow" />
+
 <link rel="icon" href="../AyhanMansur.webp" />
+
 <link rel="apple-touch-icon" href="../AyhanMansur.webp" />
+
 <link rel="preload" href="../fonts/SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+
 <link rel="preload" href="../fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
 <link rel="preload" href="../fonts/Vazirmatn%5Bwght%5D.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/style.css?v=29">
+
+<link rel="stylesheet" href="/style.css?v=31">
+
 </head>
-<body data-page="snake">
+
+<body data-page="games">
 <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
 <header class="navbar" role="banner">
   <div class="container">
@@ -32,7 +39,7 @@
         <li><a href="about.html" data-i18n="nav.about">About</a></li>
         <li><a href="skills.html" data-i18n="nav.skills">Skills</a></li>
         <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
-        <li><a href="snake.html" aria-current="page" data-i18n="nav.snake">Snake</a></li>
+        <li><a href="games.html" data-i18n="nav.snake">Games</a></li>
         <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to default theme" aria-pressed="true" hidden>Default</button>
@@ -43,6 +50,7 @@
     </button>
   </div>
 </header>
+<a class="games-back reveal" href="games.html" data-i18n="games.back">&larr; All games</a>
 <section id="snake" class="reg page-top" aria-label="Snake game section">
   <div class="container">
     <div class="sec-head reveal">
@@ -75,12 +83,12 @@
       </div>
       <div class="snake-dpad" aria-label="Touch controls">
         <div class="snake-dpad-row">
-          <button type="button" class="snake-dpad-btn" data-dir="up" aria-label="Up">▲</button>
+          <button type="button" class="snake-dpad-btn" data-dir="up" aria-label="Up">&#9650;</button>
         </div>
         <div class="snake-dpad-row">
-          <button type="button" class="snake-dpad-btn" data-dir="left" aria-label="Left">◀</button>
-          <button type="button" class="snake-dpad-btn" data-dir="down" aria-label="Down">▼</button>
-          <button type="button" class="snake-dpad-btn" data-dir="right" aria-label="Right">▶</button>
+          <button type="button" class="snake-dpad-btn" data-dir="left" aria-label="Left">&#9664;</button>
+          <button type="button" class="snake-dpad-btn" data-dir="down" aria-label="Down">&#9660;</button>
+          <button type="button" class="snake-dpad-btn" data-dir="right" aria-label="Right">&#9654;</button>
         </div>
       </div>
       <p class="snake-keynote" data-i18n="snake.keys">Move with Arrow keys or WASD · Space pauses · R restarts</p>
@@ -94,6 +102,8 @@
 </footer>
 <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="script.js?v=12" defer></script>
+
 <script src="snake.js?v=1" defer></script>
+
 </body>
 </html>

@@ -1,0 +1,247 @@
+﻿<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#071d18" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="google-site-verification"
+      content="1WjCswR-TIQTldgAcU7cq_a2DlWhkwF0Eq2jowY_nGY"
+    />
+    <title>Duck Dodge | Ayhan Mansur</title>
+    <meta
+      name="description"
+      content="Play Duck Dodge - dodge the falling blocks on the Ayhan Mansur website, with score, best record, and touch controls."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href="../AyhanMansur.webp" />
+    <link rel="apple-touch-icon" href="../AyhanMansur.webp" />
+    <link
+      rel="preload"
+      href="../fonts/SpaceGrotesk-VariableFont_wght.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/JetBrainsMono-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/Vazirmatn%5Bwght%5D.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css?v=31" />
+  </head>
+  <body data-page="games">
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+    <header class="navbar" role="banner">
+      <div class="container">
+        <a href="index.html" class="logo" aria-label="Ayhan Mansur home">
+          <img
+            class="logo-img"
+            src="../AyhanMansur.webp"
+            alt="Ayhan Mansur logo"
+            width="32"
+            height="32"
+          />
+          <span class="logo-text">Ayhan Mansur</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="skills.html" data-i18n="nav.skills">Skills</a></li>
+            <li>
+              <a href="projects.html" data-i18n="nav.projects">Projects</a>
+            </li>
+            <li><a href="games.html" data-i18n="nav.snake">Games</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to default theme"
+            aria-pressed="true"
+            hidden
+          >
+            Default
+          </button>
+          <button
+            class="lang-toggle"
+            id="langToggle"
+            type="button"
+            aria-label="Switch language"
+          >
+            FA
+          </button>
+        </nav>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <a class="games-back reveal" href="games.html" data-i18n="games.back"
+      >&larr; All games</a
+    >
+    <section id="duck" class="reg page-top" aria-label="Duck game section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="fig-num" data-i18n="duck.fig">Fig. 07 — Dodge</span>
+          <h2 class="sec-title" data-i18n-html="duck.title">
+            Duck <span class="accent">Dodge</span>
+          </h2>
+          <p class="sec-desc" data-i18n="duck.subtitle">
+            Dodge the falling blocks. Every block that clears scores a point.
+          </p>
+        </div>
+        <div class="duck-wrap reveal">
+          <div class="duck-hud">
+            <div class="duck-stat">
+              <span class="duck-stat-label" data-i18n="duck.score">Score</span>
+              <span class="duck-stat-value" id="duckScore">0</span>
+            </div>
+            <div class="duck-stat">
+              <span class="duck-stat-label" data-i18n="duck.best">Best</span>
+              <span class="duck-stat-value" id="duckBest">0</span>
+            </div>
+            <div class="duck-actions">
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                id="duckPause"
+                data-i18n="duck.pause"
+              >
+                Pause
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                id="duckRestart"
+                data-i18n="duck.restart"
+              >
+                Restart
+              </button>
+            </div>
+          </div>
+          <div class="duck-board">
+            <canvas
+              id="duckCanvas"
+              width="480"
+              height="360"
+              role="img"
+              aria-label="Duck game board"
+            ></canvas>
+            <div class="duck-overlay" id="duckOverlay">
+              <h3 id="duckOverlayTitle" data-i18n="duck.start">
+                Press Play or an arrow key to start
+              </h3>
+              <p id="duckOverlayText" data-i18n="duck.hint">
+                Left / Right to move · Space to pause · R to restart
+              </p>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                id="duckStart"
+                data-i18n="duck.play"
+              >
+                Play
+              </button>
+            </div>
+          </div>
+          <div class="duck-dpad" aria-label="Touch controls">
+            <div class="duck-dpad-row">
+              <button
+                type="button"
+                class="duck-dpad-btn duck-dpad-pause"
+                data-dir="pause"
+                aria-label="Pause"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+              </button>
+            </div>
+            <div class="duck-dpad-row">
+              <button
+                type="button"
+                class="duck-dpad-btn"
+                data-dir="left"
+                aria-label="Left"
+              >
+                &#9664;
+              </button>
+              <button
+                type="button"
+                class="duck-dpad-btn"
+                data-dir="right"
+                aria-label="Right"
+              >
+                &#9654;
+              </button>
+            </div>
+          </div>
+          <p class="duck-keynote" data-i18n="duck.keys">
+            Move with Arrow keys or A / D · Space pauses · R restarts
+          </p>
+        </div>
+      </div>
+    </section>
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <p data-i18n-html="footer.text">
+          &copy; 2026 Ayhan Mansur. Built with
+          <span class="heart">&hearts;</span> and code.
+        </p>
+      </div>
+    </footer>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+      <svg
+        class="icon"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 19V5M5 12l7-7 7 7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <script src="script.js?v=12" defer></script>
+    <script src="duck.js" defer></script>
+  </body>
+</html>

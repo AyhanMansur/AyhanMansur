@@ -1,3 +1,4 @@
+///i always use ai for javascript codes//
 (function () {
   "use strict";
   /* Christmas theme is based on the visitor's local device date. */
@@ -34,7 +35,8 @@
     var themeToggle = document.getElementById("themeToggle");
     if (themeToggle) {
       themeToggle.hidden = !inSeason;
-      themeToggle.textContent = christmasEnabled ? "Default" : "Christmas";
+      themeToggle.innerHTML =
+        '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 5 6h-3l4 5h-3l4 6H5l4-6H6l4-5H7z"/><path d="M12 19v3"/><path d="M8 22h8"/></svg>';
       themeToggle.setAttribute(
         "aria-label",
         christmasEnabled ? "Switch to default theme" : "Switch to Christmas theme",
@@ -234,7 +236,7 @@
       "nav.skills": "Skills",
       "nav.projects": "Projects",
       "nav.contact": "Contact",
-      "nav.snake": "Snake",
+      "nav.snake": "Games",
       "snake.fig": "Fig. 06 — Play",
       "snake.title": 'Snake <span class="accent">Game</span>',
       "snake.subtitle": "Classic arcade gameplay — eat, grow, and survive the walls.",
@@ -246,6 +248,27 @@
       "snake.hint": "Arrow keys / WASD to move · Space to pause · R to restart",
       "snake.play": "Play",
       "snake.keys": "Move with Arrow keys or WASD · Space pauses · R restarts",
+"games.fig": "Fig. 06 — Play",
+      "games.title": 'Pick a <span class="accent">Game</span>',
+      "games.subtitle": "Two arcade games. Choose your arena and play.",
+      "games.back": "All games",
+      "games.note": "On every game page: Arrow keys / WASD to move · Space to pause · R to restart.",
+      "game.play": "Play",
+      "game.snake.title": "Snake",
+      "game.snake.desc": "Classic arcade gameplay — eat, grow, and survive the walls.",
+      "game.duck.title": "Duck Dodge",
+      "game.duck.desc": "Dodge the falling blocks. Every block that clears scores a point.",
+      "duck.fig": "Fig. 07 — Dodge",
+      "duck.title": 'Duck <span class="accent">Dodge</span>',
+      "duck.subtitle": "Dodge the falling blocks. Every block that clears scores a point.",
+      "duck.score": "Score",
+      "duck.best": "Best",
+      "duck.pause": "Pause",
+      "duck.restart": "Restart",
+      "duck.start": "Press Play or an arrow key to start",
+      "duck.hint": "Left / Right to move · Space to pause · R to restart",
+      "duck.play": "Play",
+      "duck.keys": "Move with Arrow keys or A / D · Space pauses · R restarts",
       "hero.badge": "Developer Profile",
       "hero.description":
         "I build practical software projects with Python and web technologies, from automation tools and terminal applications to responsive websites and AI-powered utilities.",
@@ -316,7 +339,7 @@
       "nav.skills": "مهارت‌ها",
       "nav.projects": "پروژه‌ها",
       "nav.contact": "تماس",
-      "nav.snake": "اژدها",
+      "nav.snake": "بازی‌ها",
       "snake.fig": "شکل ۰۶ — بازی",
       "snake.title": 'بازی <span class="accent">اژدها</span>',
       "snake.subtitle": "بازی آرکید کلاسیک — غذا بخور، بزرگ شو و از دیوارها نزن.",
@@ -328,6 +351,27 @@
       "snake.hint": "حرکت با کلیدهای جهت‌نما / WASD · توقف با Space · شروع دوباره با R",
       "snake.play": "بازی",
       "snake.keys": "حرکت با کلیدهای جهت‌نما یا WASD · توقف با Space · شروع دوباره با R",
+"games.fig": "شکل ۰۶ — بازی",
+      "games.title": 'یک <span class="accent">بازی</span> انتخاب کن',
+      "games.subtitle": "دو بازی آرکید. میدان خودت را انتخاب کن و بازی کن.",
+      "games.back": "همه بازی‌ها",
+      "games.note": "در هر صفحه بازی: کلیدهای جهت‌نما / WASD برای حرکت · Space برای توقف · R برای شروع دوباره.",
+      "game.play": "بازی",
+      "game.snake.title": "اژدها",
+      "game.snake.desc": "بازی آرکید کلاسیک — غذا بخور، بزرگ شو و از دیوارها نزن.",
+      "game.duck.title": "اردک داج",
+      "game.duck.desc": "از بلوک‌های فرودانده فرار کن. هر بلوکی که رد شود یک امتیاز می‌دهد.",
+      "duck.fig": "شکل ۰۷ — فرار",
+      "duck.title": 'اردک <span class="accent">داج</span>',
+      "duck.subtitle": "از بلوک‌های فرودانده فرار کن. هر بلوکی که رد شود یک امتیاز می‌دهد.",
+      "duck.score": "امتیاز",
+      "duck.best": "بهترین",
+      "duck.pause": "توقف",
+      "duck.restart": "شروع دوباره",
+      "duck.start": "برای شروع، Play یا کلید جهت‌نما را بزنید",
+      "duck.hint": "حرکت با چپ / راست · توقف با Space · شروع دوباره با R",
+      "duck.play": "بازی",
+      "duck.keys": "حرکت با کلیدهای جهت‌نما یا A / D · توقف با Space · شروع دوباره با R",
       "hero.badge": "پروفایل توسعه‌دهنده",
       "hero.description":
         "با Python و فناوری‌های وب پروژه‌های کاربردی می‌سازم؛ از ابزارهای اتوماسیون و برنامه‌های ترمینالی تا وب‌سایت‌های واکنش‌گرا و ابزارهای مجهز به هوش مصنوعی.",

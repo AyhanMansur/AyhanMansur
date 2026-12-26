@@ -35,7 +35,8 @@
     var themeToggle = document.getElementById("themeToggle");
     if (themeToggle) {
       themeToggle.hidden = !inSeason;
-      themeToggle.textContent = christmasEnabled ? "Default" : "Christmas";
+      themeToggle.innerHTML =
+        '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 5 6h-3l4 5h-3l4 6H5l4-6H6l4-5H7z"/><path d="M12 19v3"/><path d="M8 22h8"/></svg>';
       themeToggle.setAttribute(
         "aria-label",
         christmasEnabled ? "Switch to default theme" : "Switch to Christmas theme",
