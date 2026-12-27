@@ -1152,6 +1152,7 @@ body:not(.christmas) {
 }
 
 body.christmas {
+  filter: saturate(154%);
   --nav-turquoise: rgba(9, 43, 45, 0.96);
   --navy: #071d18;
   --navy-2: #0b2a20;
