@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Space Grotesk";
-  src: url("../fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
+  src: url("fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("../fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
+  src: url("fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("../fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  src: url("fonts/JetBrainsMono-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
   font-family: "Vazirmatn";
-  src: url("../fonts/Vazirmatn%5Bwght%5D.woff2") format("woff2");
+  src: url("fonts/Vazirmatn%5Bwght%5D.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -54,9 +54,9 @@
   --disp: 'Space Grotesk', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --mono-fa: 'Vazirmatn', Tahoma, sans-serif;
-  --nav-h: 64px;
+  --nav-h: 54px;
   --pad: 24px;
-  --max: 1040px
+  --max: 1040px;
 }
 
 *,
@@ -86,15 +86,18 @@ html[dir="rtl"] .disp {
 body {
   font-family: var(--mono);
   background-color: var(--navy);
+  background-image:
+    linear-gradient(rgba(15, 41, 71, .35), rgba(15, 41, 71, .35)),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
   color: var(--ink);
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  -webkit-overflow-scrolling: touch;
-  background-image: linear-gradient(color-mix(in srgb, var(--navy-2) 62%, transparent), color-mix(in srgb, var(--navy-2) 62%, transparent)), linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px
+  -webkit-overflow-scrolling: touch
 }
 
 section {
@@ -116,7 +119,7 @@ a {
   max-width: var(--max);
   margin: 0 auto;
   padding: 0 var(--pad);
-  position: relative
+  position: relative;
 }
 
 .reg {
@@ -158,22 +161,30 @@ a {
 /* NAV */
 .navbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  max-width: var(--max);
+  margin: 0 auto;
   z-index: 1000;
   height: var(--nav-h);
   background: var(--nav-turquoise);
-  border-bottom: 1px solid var(--grid-strong);
-  transform: translateZ(0)
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  border-radius: 9999px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: none;
+  -webkit-transform: none;
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible
 }
 
 @media (max-width:800px) {
   .navbar {
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--nav-h)
+    top: max(8px, env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    height: 50px;
+    border-radius: 9999px
   }
 
   .navbar .container {
@@ -213,8 +224,8 @@ a {
 @media (min-width:800px) and (hover:hover) {
   .navbar {
     background: var(--nav-turquoise);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px)
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%)
   }
 }
 
@@ -229,7 +240,7 @@ a {
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-decoration: none
 }
 
@@ -263,7 +274,7 @@ a {
 .logo-text {
   font-family: var(--disp);
   font-weight: 700;
-  font-size: 1rem
+  font-size: 1.02rem
 }
 
 nav[aria-label="Main navigation"] {
@@ -275,7 +286,7 @@ nav[aria-label="Main navigation"] {
 .nav-links {
   display: flex;
   list-style: none;
-  gap: 2px;
+  gap: 4px;
   align-items: center
 }
 
@@ -284,19 +295,21 @@ nav[aria-label="Main navigation"] {
   text-decoration: none;
   font-size: .72rem;
   font-weight: 600;
-  padding: 9px 13px;
+  padding: 7px 13px;
   text-transform: uppercase;
   letter-spacing: .08em;
   display: inline-flex;
   align-items: center;
-  border-bottom: 2px solid transparent;
-  transition: .2s
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  transition: color .2s, background-color .2s, border-color .2s
 }
 
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
-  color: var(--cyan);
-  border-color: var(--cyan)
+  color: #c3ecff;
+  background: rgba(125, 211, 252, 0.12);
+  border-color: rgba(125, 211, 252, 0.28)
 }
 
 .lang-toggle,
@@ -383,7 +396,7 @@ nav[aria-label="Main navigation"] {
     right: -100%;
     width: min(82%, 300px);
     height: 100svh;
-    background: rgba(6, 40, 45, 0.96);
+    background: var(--nav-turquoise);
     flex-direction: column;
     justify-content: flex-start;
     gap: 6px;
@@ -668,8 +681,7 @@ nav[aria-label="Main navigation"] {
 
 .spec-sheet {
   border: 1px solid var(--grid-strong);
-  padding: 22px;
-  background: color-mix(in srgb, var(--panel) 72%, transparent)
+  padding: 22px
 }
 
 .spec-sheet-title {
@@ -719,6 +731,7 @@ nav[aria-label="Main navigation"] {
   }
 }
 
+
 /* SKILLS */
 .skills-grid {
   display: grid;
@@ -762,6 +775,7 @@ nav[aria-label="Main navigation"] {
   }
 }
 
+/* PROJECTS */
 .proj-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -773,8 +787,7 @@ nav[aria-label="Main navigation"] {
   position: relative;
   padding: 24px;
   display: flex;
-  flex-direction: column;
-  background: color-mix(in srgb, var(--panel) 72%, transparent)
+  flex-direction: column
 }
 
 .proj::before,
@@ -834,7 +847,6 @@ nav[aria-label="Main navigation"] {
   font-size: .65rem;
   color: var(--ink-dim);
   border: 1px solid var(--grid-strong);
-  background: color-mix(in srgb, var(--panel) 72%, transparent);
   padding: 3px 9px
 }
 
@@ -851,27 +863,7 @@ nav[aria-label="Main navigation"] {
   }
 }
 
-.proj-img {
-  margin: 0 0 16px;
-  background: var(--panel);
-  border: 1px solid var(--grid-strong);
-  aspect-ratio: 2/1;
-  overflow: hidden
-}
-
-.proj-img[hidden],
-.proj-img.failed {
-  display: none
-}
-
-.proj-img img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover
-}
-
-/* CONTACT */
+/* SKILL-LESS, CONTACT */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -882,18 +874,16 @@ nav[aria-label="Main navigation"] {
 }
 
 .contact-cell {
-  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  background: var(--navy);
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 16px 18px;
-  border: 1px solid var(--grid-strong);
-  transition: background-color .2s, border-color .2s
+  transition: .2s
 }
 
 .contact-cell:hover {
-  background: rgba(125, 211, 252, .04);
-  border-color: var(--cyan)
+  background: rgba(125, 211, 252, .04)
 }
 
 .contact-cell svg {
@@ -910,7 +900,6 @@ nav[aria-label="Main navigation"] {
 }
 
 .contact-cell a {
-  color: var(--cyan);
   text-decoration: none;
   font-weight: 600;
   font-size: .9rem;
@@ -981,15 +970,13 @@ nav[aria-label="Main navigation"] {
 
 .reveal {
   opacity: 0;
-  -webkit-transform: translate3d(0, 14px, 0);
-  transform: translate3d(0, 14px, 0);
-  transition: opacity .7s cubic-bezier(.16, 1, .3, 1), transform .7s cubic-bezier(.16, 1, .3, 1)
+  transform: translateY(16px);
+  transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1)
 }
 
 .reveal.visible {
   opacity: 1;
-  -webkit-transform: translate3d(0, 0, 0);
-  transform: translate3d(0, 0, 0)
+  transform: translateY(0)
 }
 
 @media (prefers-reduced-motion:reduce) {
@@ -1032,6 +1019,15 @@ select {
   -webkit-tap-highlight-color: transparent
 }
 
+section {
+  content-visibility: visible;
+  contain: none
+}
+
+.hero {
+  content-visibility: visible
+}
+
 .navbar {
   -webkit-transform: none;
   transform: none
@@ -1060,8 +1056,8 @@ select {
 }
 
 .reveal {
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible
 }
 
 .proj,
@@ -1081,6 +1077,13 @@ select {
   }
 }
 
+@media (prefers-reduced-motion:reduce) {
+  section {
+    content-visibility: visible
+  }
+}
+
+.reveal,
 .navbar,
 .btn,
 .contact-cell,
@@ -1089,7 +1092,12 @@ select {
   transform: none
 }
 
-@media (hover:none) and (pointer:coarse) {
+.reveal.visible {
+  -webkit-transform: translateY(0);
+  transform: translateY(0)
+}
+
+@media (hover:none) {
   .navbar {
     background: var(--nav-turquoise);
     backdrop-filter: none;
@@ -1112,9 +1120,9 @@ select {
   }
 
   .btn-primary {
-    background: #7dd3fc;
+    background: var(--cyan);
     color: var(--navy);
-    border-color: #7dd3fc
+    border-color: var(--cyan)
   }
 
   .btn-secondary {
@@ -1124,15 +1132,24 @@ select {
   }
 }
 
-/* MULTI-PAGE */
-section.page-top {
-  padding-top: calc(var(--nav-h) + 50px);
-  min-height: calc(100svh - 130px)
+.proj-img {
+  margin: 0 0 16px;
+  background: var(--panel);
+  border: 1px solid var(--grid-strong);
+  aspect-ratio: 2 / 1;
+  overflow: hidden
 }
 
-.nav-links a[aria-current="page"] {
-  color: var(--cyan);
-  border-color: var(--cyan)
+.proj-img[hidden],
+.proj-img.failed {
+  display: none
+}
+
+.proj-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover
 }
 
 body[data-theme="default"]:not(.christmas),
@@ -1152,63 +1169,96 @@ body:not(.christmas) {
 }
 
 body.christmas {
-  filter: saturate(154%);
   --nav-turquoise: rgba(9, 43, 45, 0.96);
-  --navy: #071d18;
-  --navy-2: #0b2a20;
-  --panel: #123729;
-  --grid: rgba(255, 250, 242, 0.06);
-  --grid-strong: rgba(255, 250, 242, 0.16);
-  --ink: #fffaf2;
-  --ink-dim: #d8eddb;
-  --ink-faint: #95b99c;
-  --cyan: #5eead4;
-  --cyan-bright: #c8fff4;
-  --amber: #f4a261;
-  --christmas-red: #d84a45;
-  --christmas-green: #6ee7a8;
-  --christmas-green-bright: #b6ffd0
+  --navy: #0b1a12;
+  --navy-2: #0e2417;
+  --panel: #123020;
+  --grid: rgba(190, 255, 200, 0.05);
+  --grid-strong: rgba(190, 255, 200, 0.14);
+  --ink: #eef7ee;
+  --ink-dim: #a7c9ad;
+  --ink-faint: #5e8a68;
+  --cyan: #6fe08c;
+  /* festive green accent */
+  --cyan-bright: #b6ffd0;
+  --amber: #ffd76a;
+  /* gold */
 }
 
+/* Keep the navbar aligned with the Live Activity panel palette. */
 body.christmas .navbar,
 body.christmas .nav-links {
   background: var(--nav-turquoise);
-  border-color: rgba(216, 74, 69, 0.42)
+}
+
+body.christmas .navbar {
+  border-color: rgba(255, 215, 106, 0.22);
+}
+
+body.christmas .nav-links a {
+  color: #8fb3d1;
 }
 
 body.christmas .nav-links a:hover,
 body.christmas .nav-links a[aria-current="page"] {
-  color: #fffaf2;
-  background: rgba(216, 74, 69, 0.16);
-  border-color: rgba(216, 74, 69, 0.38)
+  color: #ffd76a;
+  background: rgba(255, 215, 106, 0.12);
+  border-color: rgba(255, 215, 106, 0.32);
 }
 
-body.christmas .footer .heart,
-body.christmas .accent {
-  color: var(--christmas-red)
+body.christmas::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, .55), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(255, 255, 255, .4), transparent),
+    radial-gradient(1.5px 1.5px at 80% 20%, rgba(255, 255, 255, .5), transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%, rgba(255, 255, 255, .35), transparent),
+    radial-gradient(2px 2px at 90% 50%, rgba(255, 255, 255, .4), transparent),
+    radial-gradient(1px 1px at 10% 60%, rgba(255, 255, 255, .38), transparent);
+  background-size: 260px 260px;
+  background-repeat: repeat;
+  animation: xmas-snow-drift 12s linear infinite;
+  opacity: .35;
 }
 
-body.christmas .btn-primary {
-  color: var(--navy);
-  background: #f4a261;
-  border-color: #f4a261
+@keyframes xmas-snow-drift {
+  from {
+    background-position: 0 -260px
+  }
+
+  to {
+    background-position: 80px 260px
+  }
+}
+
+body.christmas::before {
+  z-index: 900
 }
 
 body.christmas .proj::before,
-body.christmas .proj::after,
-body.christmas .contact-cell::before,
-body.christmas .contact-cell::after {
-  border-color: var(--christmas-green)
+body.christmas .proj::after {
+  border-color: var(--amber)
 }
 
-/* =====================================================================
-   iOS-ONLY LEAN MODE v3 (iOS WebKit only: desktop/Android untouched)
-   Strips everything that can cost frames while scrolling.
-   ===================================================================== */
-@supports (-webkit-touch-callout:none) {
+body.christmas .hero {
+  background: radial-gradient(ellipse 480px 240px at 50% 0%, rgba(255, 215, 106, .07), transparent 70%);
+}
 
-  /* normal, native document scrolling: no overflow tricks, no height:100%,
-     no overscroll override (these fight iOS momentum scrolling) */
+body.christmas .footer .heart {
+  color: var(--amber)
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.christmas::before {
+    animation: none
+  }
+}
+
+@supports (-webkit-touch-callout:none) {
   html {
     height: auto;
     width: auto;
@@ -1222,16 +1272,14 @@ body.christmas .contact-cell::after {
     width: auto;
     overflow: visible;
     overscroll-behavior: auto;
-    padding-bottom: 0;
     background-image:
-      linear-gradient(color-mix(in srgb, var(--navy-2) 62%, transparent), color-mix(in srgb, var(--navy-2) 62%, transparent)),
+      linear-gradient(rgba(15, 41, 71, .35), rgba(15, 41, 71, .35)),
       linear-gradient(var(--grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 100% 100%, 32px 32px, 32px 32px;
     background-color: var(--navy)
   }
 
-  /* no animations/transitions/3D layers anywhere */
   *,
   *::before,
   *::after {
@@ -1240,27 +1288,24 @@ body.christmas .contact-cell::after {
     will-change: auto !important;
     -webkit-backface-visibility: visible !important;
     backface-visibility: visible !important;
-    -webkit-transform-style: flat !important;
+    -webkit-transform-style: flat !important
   }
 
-  /* soft GPU-composited scroll reveals on iOS */
-  .reveal {
-    transition: opacity .55s cubic-bezier(.16, 1, .3, 1), transform .55s cubic-bezier(.16, 1, .3, 1) !important
-  }
-
-  .back-to-top {
-    transition: opacity .35s cubic-bezier(.16, 1, .3, 1), transform .35s cubic-bezier(.16, 1, .3, 1) !important
-  }
-
-  /* remove forced GPU layers from content */
-  .proj,
-  .contact-cell,
-  .btn {
+  .reveal,
+  .reveal.visible {
+    opacity: 1 !important;
     -webkit-transform: none !important;
     transform: none !important
   }
 
-  /* plain solid navbar, no blur, no extra layer tricks */
+  .proj,
+  .contact-cell,
+  .btn,
+  .back-to-top {
+    -webkit-transform: none !important;
+    transform: none !important
+  }
+
   .navbar {
     -webkit-transform: none !important;
     transform: none !important;
@@ -1276,55 +1321,162 @@ body.christmas .contact-cell::after {
   }
 
   body.christmas::before {
-    animation: xmas-snow-drift 12s linear infinite !important;
-    will-change: background-position
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    body.christmas::before {
-      animation: none !important;
-      will-change: auto
-    }
-  }
-}
-
-/* ===== Christmas snow effect (gated by body.christmas — Dec 1 … Jan 31) ===== */
-body.christmas::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  display: block;
-  z-index: 900;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, .55), transparent),
-    radial-gradient(2px 2px at 60% 70%, rgba(255, 255, 255, .4), transparent),
-    radial-gradient(1.5px 1.5px at 80% 20%, rgba(255, 255, 255, .5), transparent),
-    radial-gradient(1.5px 1.5px at 40% 80%, rgba(255, 255, 255, .35), transparent),
-    radial-gradient(2px 2px at 90% 50%, rgba(255, 255, 255, .4), transparent),
-    radial-gradient(1px 1px at 10% 60%, rgba(255, 255, 255, .38), transparent);
-  background-size: 260px 260px;
-  background-repeat: repeat;
-  animation: xmas-snow-drift 12s linear infinite;
-  opacity: .35
-}
-
-@keyframes xmas-snow-drift {
-  from {
-    background-position: 0 -260px
-  }
-
-  to {
-    background-position: 80px 260px
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.christmas::before {
+    display: none;
     animation: none
   }
 }
-/* --- Duck dodge game --- */
+
+/* --- Snake game --- */
+.snake-wrap {
+  display: grid;
+  gap: 16px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.snake-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.snake-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.snake-stat-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.snake-stat-value {
+  font-family: var(--disp);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--cyan);
+  line-height: 1;
+}
+
+.snake-actions {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.snake-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.snake-board canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 1.5px solid var(--grid-strong);
+  border-radius: 12px;
+  background: var(--navy);
+}
+
+.snake-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  background: rgba(10, 28, 48, 0.82);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.snake-overlay h3 {
+  font-family: var(--disp);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.snake-overlay p {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-dim);
+  max-width: 300px;
+}
+
+.snake-keynote {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.snake-dpad {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.snake-dpad-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.snake-dpad-btn {
+  width: 58px;
+  height: 58px;
+  border: 1.5px solid var(--grid-strong);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--cyan);
+  font-size: 18px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.snake-dpad-btn:active {
+  background: var(--navy-2);
+  border-color: var(--cyan);
+}
+
+body[dir="rtl"] .snake-stat-value {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .snake-dpad {
+    display: flex;
+  }
+  .snake-keynote {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .snake-hud {
+    justify-content: center;
+  }
+
+  .snake-actions {
+    margin-inline-start: 0;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
 .duck-wrap {
   display: grid;
   gap: 16px;
@@ -1487,3 +1639,112 @@ body[dir="rtl"] .duck-stat-value {
   }
 }
 
+/* --- Game chooser --- */
+.game-chooser-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-6, 24px);
+  max-width: 540px;
+}
+.game-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.game-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+@media (max-width: 640px) {
+  .game-chooser-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Christmas tree icon inside the theme toggle pill */
+.theme-toggle {
+  padding: 0 8px;
+}
+.theme-toggle svg {
+  display: block;
+}
+/* --- Games hub --- */
+.games-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: var(--pad)
+}
+.game-card {
+  display: block;
+  position: relative;
+  padding: 22px;
+  border: 1px solid var(--grid-strong);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .2s, transform .2s
+}
+.game-card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px)
+}
+.game-card-fig {
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: 2px;
+  color: var(--ink-faint)
+}
+.game-card-title {
+  font-family: var(--disp);
+  font-size: 1.35rem;
+  margin: 10px 0 6px;
+  color: var(--ink)
+}
+.game-card-desc {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: .85rem;
+  line-height: 1.5
+}
+.game-card-cta {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--cyan)
+}
+.game-card:hover .game-card-cta {
+  color: var(--cyan-bright)
+}
+.games-note {
+  margin-top: 18px;
+  margin-bottom: 0;
+  font-family: var(--mono);
+  font-size: .75rem;
+  color: var(--ink-faint)
+}
+.games-back {
+  display: inline-block;
+  margin: var(--pad) 0 0;
+  padding: 0 var(--pad);
+  font-family: var(--mono);
+  font-size: .75rem;
+  color: var(--ink-dim);
+  text-decoration: none
+}
+.games-back:hover {
+  color: var(--cyan)
+}
+@media (max-width: 640px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+    gap: 16px
+  }
+}

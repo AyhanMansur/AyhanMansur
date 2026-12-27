@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  /* Christmas theme is based on the visitor's local device date. */
   var christmasThemeTimer = null;
   var CHRISTMAS_THEME_STORAGE_KEY = "christmas-theme-mode";
 
@@ -27,35 +26,21 @@
       mode = null;
     }
 
-    var christmasEnabled =
-      inSeason && (mode === "christmas" || (mode !== "default"));
+    var christmasEnabled = inSeason && mode !== "default";
     document.body.classList.toggle("christmas", christmasEnabled);
     document.body.dataset.theme = christmasEnabled ? "christmas" : "default";
 
     var themeToggle = document.getElementById("themeToggle");
     if (themeToggle) {
       themeToggle.hidden = !inSeason;
-      themeToggle.innerHTML =
-        '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 5 6h-3l4 5h-3l4 6H5l4-6H6l4-5H7z"/><path d="M12 19v3"/><path d="M8 22h8"/></svg>';
-      themeToggle.setAttribute(
-        "aria-label",
-        christmasEnabled ? "Switch to default theme" : "Switch to Christmas theme",
-      );
+      themeToggle.innerHTML = '<svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 5 6h-3l4 5h-3l4 6H5l4-6H6l4-5H7z"/><path d="M12 19v3"/><path d="M8 22h8"/></svg>';
+      themeToggle.setAttribute("aria-label", christmasEnabled ? "Switch to default theme" : "Switch to Christmas theme");
       themeToggle.setAttribute("aria-pressed", christmasEnabled ? "true" : "false");
     }
 
-    if (christmasThemeTimer !== null) {
-      window.clearTimeout(christmasThemeTimer);
-    }
-    var nextMidnight = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate() + 1,
-    );
-    christmasThemeTimer = window.setTimeout(
-      applyChristmasTheme,
-      nextMidnight.getTime() - now.getTime() + 100,
-    );
+    if (christmasThemeTimer !== null) window.clearTimeout(christmasThemeTimer);
+    var nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    christmasThemeTimer = window.setTimeout(applyChristmasTheme, nextMidnight.getTime() - now.getTime() + 100);
   }
 
   applyChristmasTheme();
@@ -63,9 +48,8 @@
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
       var christmasEnabled = document.body.classList.contains("christmas");
-      var mode = christmasEnabled ? "default" : "christmas";
       try {
-        localStorage.setItem(CHRISTMAS_THEME_STORAGE_KEY, mode);
+        localStorage.setItem(CHRISTMAS_THEME_STORAGE_KEY, christmasEnabled ? "default" : "christmas");
       } catch (error) {}
       applyChristmasTheme();
     });
