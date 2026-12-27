@@ -7,14 +7,6 @@
   --ok: #7dd3fc;
 }
 
-body.christmas .la {
-  --gh: #45d8a9;
-  --tg: #5eead4;
-  --xx: #fffaf2;
-  --ig: #f4a261;
-  --ok: #6ee7a8;
-}
-
 
 .la[id] {
   contain-intrinsic-size: auto 1250px
