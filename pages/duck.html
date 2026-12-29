@@ -1,6 +1,11 @@
-﻿<!doctype html>
+﻿Exit code: 0
+Wall time: 0.6 seconds
+Output:
+<!doctype html>
 <html lang="en" dir="ltr">
   <head>
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta charset="UTF-8" />
     <meta
       name="viewport"
@@ -18,11 +23,12 @@
       content="1WjCswR-TIQTldgAcU7cq_a2DlWhkwF0Eq2jowY_nGY"
     />
     <title>Duck Dodge | Ayhan Mansur</title>
+    <link rel="canonical" href="https://digital.ayhandevlopper.kdns.fr/pages/duck.html" />
     <meta
       name="description"
       content="Play Duck Dodge - dodge the falling blocks on the Ayhan Mansur website, with score, best record, and touch controls."
     />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="icon" href="../AyhanMansur.webp" />
     <link rel="apple-touch-icon" href="../AyhanMansur.webp" />
     <link
@@ -48,6 +54,31 @@
     />
     <link rel="stylesheet" href="/style.css?v=31" />
     <link rel="stylesheet" href="style.css?v=32" />
+  
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ayhan Mansur",
+      "url": "https://digital.ayhandevlopper.kdns.fr/",
+      "jobTitle": "Python & Frontend Developer",
+      "sameAs": [
+        "https://github.com/AyhanMansur",
+        "https://www.instagram.com/ayhan_dev.py/",
+        "https://t.me/AyhanMansur"
+      ]
+    }
+    </script>
+  
+    <script type="speculationrules">
+    {
+      "prefetch": [{
+        "source": "document",
+        "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": ["/wp-*.php", "/*\\?(.+)"] } }] },
+        "eagerness": "moderate"
+      }]
+    }
+    </script>
   </head>
   <body data-page="games">
     <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
@@ -236,3 +267,4 @@
     <script src="duck.js" defer></script>
   </body>
 </html>
+

@@ -463,3 +463,31 @@
     applyLanguage(currentLang);
   });
 })();
+
+  /* SCROLL EFFECTS (Progress & Directional Nav) */
+  (function () {
+    const progress = document.createElement("div");
+    progress.className = "scroll-progress";
+    document.body.appendChild(progress);
+
+    let lastScroll = 0;
+    const nav = document.querySelector(".navbar");
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      progress.style.width = scrolled + "%";
+
+      const currentScroll = window.pageYOffset;
+      if (currentScroll <= 0) {
+        nav.classList.remove("nav--hidden");
+      } else if (currentScroll > lastScroll && !nav.classList.contains("nav--hidden") && currentScroll > 100) {
+        nav.classList.add("nav--hidden");
+      } else if (currentScroll < lastScroll && nav.classList.contains("nav--hidden")) {
+        nav.classList.remove("nav--hidden");
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+  })();
+  
