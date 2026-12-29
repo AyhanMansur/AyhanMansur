@@ -173,20 +173,7 @@
     (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
 
   const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const ro = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            en.target.classList.add("visible");
-            ro.unobserve(en.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
-    );
-    reveals.forEach((el) => ro.observe(el));
-  } else reveals.forEach((el) => el.classList.add("visible"));
+  reveals.forEach((el) => el.classList.add("visible"));
 
   const backBtn = document.getElementById("backToTop");
   if (backBtn) {
@@ -303,6 +290,10 @@
         "A web platform project for presenting software downloads across desktop and mobile operating systems.",
       "project.aura":
         "A Persian, responsive freelancer finance dashboard for tracking income, expenses, clients, projects, transactions, and monthly reports, with Jalali calendar support and server synchronization.",
+      "project.downloader":
+        "A web-based downloader project. Visit the live site or repository for current details.",
+      "project.fontInjector":
+        "A font-injection project. Visit the live site or repository for current details.",
       "project.chat":
         "A chat application project. Explore the repository for its current implementation and features.",
       "projects.fig": "Fig. 04 — Repositories",
@@ -405,6 +396,10 @@
         "پروژه‌ای تحت وب برای نمایش و ارائهٔ دانلود نرم‌افزارها در سیستم‌عامل‌های دسکتاپ و موبایل.",
       "project.aura":
         "داشبورد مالی فارسی و واکنش‌گرا برای فریلنسرها جهت ثبت درآمد، هزینه، مشتری، پروژه، تراکنش و گزارش‌های ماهانه با تقویم جلالی و همگام‌سازی روی سرور.",
+      "project.downloader": "پروژه‌ای برای دانلود از طریق وب. برای اطلاعات به‌روز، وب‌سایت یا مخزن پروژه را ببینید.",
+      "project.fontInjector": "پروژه‌ای برای تزریق فونت. برای اطلاعات به‌روز، وب‌سایت یا مخزن پروژه را ببینید.",
+      "project.downloader": "پروژه‌ای برای دانلود از طریق وب. برای اطلاعات به‌روز، وب‌سایت یا مخزن پروژه را ببینید.",
+      "project.fontInjector": "پروژه‌ای برای تزریق فونت. برای اطلاعات به‌روز، وب‌سایت یا مخزن پروژه را ببینید.",
       "project.chat":
         "پروژهٔ یک اپلیکیشن چت. برای مشاهدهٔ پیاده‌سازی و قابلیت‌های فعلی، مخزن آن را ببینید.",
       "projects.fig": "شکل ۰۴ — مخزن‌ها",
@@ -463,31 +458,3 @@
     applyLanguage(currentLang);
   });
 })();
-
-  /* SCROLL EFFECTS (Progress & Directional Nav) */
-  (function () {
-    const progress = document.createElement("div");
-    progress.className = "scroll-progress";
-    document.body.appendChild(progress);
-
-    let lastScroll = 0;
-    const nav = document.querySelector(".navbar");
-
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      progress.style.width = scrolled + "%";
-
-      const currentScroll = window.pageYOffset;
-      if (currentScroll <= 0) {
-        nav.classList.remove("nav--hidden");
-      } else if (currentScroll > lastScroll && !nav.classList.contains("nav--hidden") && currentScroll > 100) {
-        nav.classList.add("nav--hidden");
-      } else if (currentScroll < lastScroll && nav.classList.contains("nav--hidden")) {
-        nav.classList.remove("nav--hidden");
-      }
-      lastScroll = currentScroll;
-    }, { passive: true });
-  })();
-  

@@ -871,17 +871,6 @@ nav[aria-label="Main navigation"] {
   transform: translateY(0)
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1)
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0)
-}
-
 @media (prefers-reduced-motion:reduce) {
 
   *,
@@ -961,11 +950,6 @@ section {
   transform: translate3d(0, 0, 0)
 }
 
-.reveal {
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden
-}
-
 .proj,
 .contact-cell,
 .btn {
@@ -988,16 +972,10 @@ section {
     content-visibility: visible
   }
 }
-.reveal,
 .navbar,
 .btn,
 .contact-cell,
 .proj {
-  -webkit-transform: translate3d(0, 0, 0);
-  transform: translate3d(0, 0, 0)
-}
-
-.reveal.visible {
   -webkit-transform: translate3d(0, 0, 0);
   transform: translate3d(0, 0, 0)
 }
@@ -1055,6 +1033,39 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover
+}
+
+.project-art {
+  display: grid;
+  place-items: center;
+  border-color: rgba(125, 211, 252, .24);
+  background: radial-gradient(ellipse at 72% 34%, rgba(125, 211, 252, .14), transparent 48%), linear-gradient(138deg, var(--navy-2), var(--navy));
+  color: var(--cyan-bright);
+  font-family: var(--disp);
+  font-size: clamp(52px, 9vw, 88px);
+  font-weight: 700;
+  letter-spacing: -.09em
+}
+
+.project-art--download {
+  background: radial-gradient(ellipse at 72% 34%, rgba(244, 162, 97, .14), transparent 48%), linear-gradient(138deg, var(--navy-2), var(--navy))
+}
+
+.project-art--font {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.1em
+}
+
+.project-art-symbol {
+  display: inline-block;
+  margin-inline-start: .04em;
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: .62em;
+  font-weight: 400;
+  vertical-align: .18em
 }
 
 /* ===== LIVE ACTIVITY ===== */
@@ -1647,31 +1658,5 @@ section {
   text-align: center;
   margin-top: 24px;
 }
-
-
-/* --- SCROLL PROGRESS & NAV EFFECTS --- */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 0%;
-  height: 3px;
-  background: var(--cyan);
-  z-index: 2000;
-  transition: width 0.1s ease;
-}
-
-.navbar {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
-}
-
-.navbar.nav-hidden {
-  transform: translateY(-100%);
-}
-
-.nav-links a.active-section {
-  color: var(--cyan);
-}
-
 
 

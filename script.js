@@ -169,20 +169,7 @@
     (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
 
   const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const ro = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            en.target.classList.add("visible");
-            ro.unobserve(en.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
-    );
-    reveals.forEach((el) => ro.observe(el));
-  } else reveals.forEach((el) => el.classList.add("visible"));
+  reveals.forEach((el) => el.classList.add("visible"));
 
   const backBtn = document.getElementById("backToTop");
   if (backBtn) {
@@ -402,36 +389,3 @@
     applyLanguage(currentLang);
   });
 })();
-
-  /* SCROLL EFFECTS (Progress & Directional Nav) */
-  (function () {
-    const progress = document.createElement("div");
-    progress.className = "scroll-progress";
-    document.body.appendChild(progress);
-
-    let lastScroll = 0;
-    const nav = document.querySelector(".navbar");
-    if (!nav) return;
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        const winScroll =
-          window.pageYOffset || document.documentElement.scrollTop || 0;
-        const height =
-          document.documentElement.scrollHeight -
-          document.documentElement.clientHeight;
-        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-        progress.style.width = scrolled + "%";
-
-        if (winScroll <= 100 || winScroll < lastScroll) {
-          nav.classList.remove("nav-hidden");
-        } else if (winScroll > lastScroll) {
-          nav.classList.add("nav-hidden");
-        }
-        lastScroll = winScroll;
-      },
-      { passive: true },
-    );
-  })();
-  
