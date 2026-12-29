@@ -294,10 +294,6 @@
         "A web-based downloader project. Visit the live site or repository for current details.",
       "project.fontInjector":
         "A font-injection project. Visit the live site or repository for current details.",
-      "project.downloader": "A web-based downloader project. Visit the live site or repository for current details.",
-      "project.fontInjector": "A font-injection project. Visit the live site or repository for current details.",
-      "project.downloader": "پروژه‌ای برای دانلود از طریق وب. برای اطلاعات به‌روز، وب‌سایت یا مخزن پروژه را ببینید.",
-      "project.fontInjector": "پروژه‌ای برای تزریق فونت. برای اطلاعات به‌روز، وب‌سایت یا مخزن پروژه را ببینید.",
       "project.chat":
         "A chat application project. Explore the repository for its current implementation and features.",
       "projects.fig": "Fig. 04 — Repositories",
@@ -400,6 +396,8 @@
         "پروژه‌ای تحت وب برای نمایش و ارائهٔ دانلود نرم‌افزارها در سیستم‌عامل‌های دسکتاپ و موبایل.",
       "project.aura":
         "داشبورد مالی فارسی و واکنش‌گرا برای فریلنسرها جهت ثبت درآمد، هزینه، مشتری، پروژه، تراکنش و گزارش‌های ماهانه با تقویم جلالی و همگام‌سازی روی سرور.",
+      "project.downloader": "پروژه‌ای برای دانلود از طریق وب. برای اطلاعات به‌روز، وب‌سایت یا مخزن پروژه را ببینید.",
+      "project.fontInjector": "پروژه‌ای برای تزریق فونت. برای اطلاعات به‌روز، وب‌سایت یا مخزن پروژه را ببینید.",
       "project.chat":
         "پروژهٔ یک اپلیکیشن چت. برای مشاهدهٔ پیاده‌سازی و قابلیت‌های فعلی، مخزن آن را ببینید.",
       "projects.fig": "شکل ۰۴ — مخزن‌ها",
