@@ -1,43 +1,50 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ayhanmansur/ayhanmansur/main/profiles/default/dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ayhanmansur/ayhanmansur/main/profiles/default/light.svg">
-  <img alt="Ayhan Mansur, Python developer and frontend learner" src="https://raw.githubusercontent.com/ayhanmansur/ayhanmansur/main/profiles/default/dark.svg" width="100%">
+  <img alt="Ayhan Mansur, Python developer" src="https://raw.githubusercontent.com/ayhanmansur/ayhanmansur/main/profiles/default/dark.svg" width="100%">
 </picture>
 
-# Ayhan Mansur | Python Developer, CLI Tools & Automation
+<div align="center">
 
-I'm a self-taught developer (**AyhanX**) building **Python command-line tools**, **Bash automation scripts**, **Docker deployments** and **responsive websites**, and publishing them as **open-source projects**.
+<h3>Ayhan Mansur · Python Developer & CLI Tool Builder</h3>
 
-🌐 **Portfolio:** [Ayhan Mansur, Python & Frontend Developer](https://digital.ayhandevlopper.kdns.fr/)
+<p>Self-taught developer building command-line tools, automation scripts<br>and responsive websites as open-source projects.</p>
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,docker,bash,linux,html,css,git,github,vscode&theme=dark" alt="Python, Docker, Bash, Linux, HTML, CSS, Git, GitHub, Visual Studio Code" />
-</p>
+<a href="https://digital.ayhandevlopper.kdns.fr/"><img src="https://img.shields.io/badge/Portfolio-181818?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Ayhan Mansur portfolio"></a>
+<a href="https://www.instagram.com/ayhan_dev.py/"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
+<a href="https://github.com/AyhanMansur?tab=repositories"><img src="https://img.shields.io/badge/Repositories-181818?style=for-the-badge&logo=github&logoColor=white" alt="Open-source repositories"></a>
 
-## 🛠️ Tech Stack
+<br><br>
 
-- **Core:** Python, Bash / Shell scripting, Docker
-- **Web:** HTML, CSS, frontend development (learning JavaScript)
-- **Tools:** Linux, Git, GitHub, GitHub Pages, Netlify
+<img src="https://skillicons.dev/icons?i=python,bash,docker,linux,html,css,git,github,vscode&theme=dark" alt="Python, Bash, Docker, Linux, HTML, CSS, Git, GitHub, VS Code">
 
-## 🚀 Featured Open-Source Projects
+<br><br>
 
-- 🤖 **[AyhanX-Agent](https://github.com/AyhanMansur/AyhanX-Agent)**: AI terminal agent (CLI) with streaming responses and multiple model providers. [Docs](https://ayhanx-agent.ayhandevlopper.kdns.fr/)
-- 🔍 **[AyhanX Freedom Scanner](https://github.com/AyhanMansur/AyhanX-Fredom-Scanner)**: Python IP scanner for Cloudflare ranges, for Linux and Termux.
-- 🧩 **[AyhanX-Direct](https://github.com/AyhanMansur/AyhanX-Direct)**: Python and Bash configuration tool for 3x-ui, Pasarguard and Marzban panels, based on pdnczone/3x-ui-pro-configs.
-- 🐳 **[3X-UI on Railway](https://github.com/AyhanMansur/3X-Ui-on-railway)**: Docker-based deployment of a 3X-UI panel on Railway.
-- 🎨 **[Cyberpunk Terminal Font Generator](https://ayhanmansur.github.io/Font-Generator-CyberpunkTerminal/)**: web font generator with a terminal-inspired UI.
-- 🌐 **[Script Mirror](https://mirror.ayhandevlopper.kdns.fr/)**: easier downloads of VPN and tunnel scripts.
+<h3>🚀 Featured Projects</h3>
 
-## 📚 Currently Learning
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>🤖 <a href="https://github.com/AyhanMansur/AyhanX-Agent">AyhanX-Agent</a></b><br><br>
+      AI terminal agent with streaming responses and multiple model providers.<br><br>
+      <code>Python</code> <code>Shell</code> <code>CLI</code> · <a href="https://ayhanx-agent.ayhandevlopper.kdns.fr/">Docs</a>
+    </td>
+    <td width="50%" valign="top">
+      <b>🎨 <a href="https://ayhanmansur.github.io/Font-Generator-CyberpunkTerminal/">Terminal Font Generator</a></b><br><br>
+      Web font generator with a cyberpunk, terminal-inspired interface.<br><br>
+      <code>Frontend</code> <code>Web</code>
+    </td>
+  </tr>
+</table>
 
-Frontend web development, JavaScript and backend fundamentals.
+<h3>📚 Currently Learning</h3>
 
-## 🏆 Achievements
+<p>JavaScript · Frontend Development · Backend Fundamentals</p>
 
-- Completed a Python course and earned a certificate
-- Built and published Python and shell-based tools
+<h3>🏆 Achievements</h3>
 
-## 📡 Connect
+<p>Python course certificate · Published Python and shell tools</p>
 
-[Portfolio](https://digital.ayhandevlopper.kdns.fr/) · [Repositories](https://github.com/AyhanMansur?tab=repositories) · [Instagram](https://www.instagram.com/ayhan_dev.py/) · [Telegram](https://t.me/+A3DRts32ZI5mMjVk)
+<code>git commit -m "Code. Improve. Repeat."</code>
+
+</div>
