@@ -26,13 +26,37 @@
   <tr>
     <td width="50%" valign="top">
       <b>🤖 <a href="https://github.com/AyhanMansur/AyhanX-Agent">AyhanX-Agent</a></b><br><br>
-      AI terminal agent with streaming responses and multiple model providers.<br><br>
-      <code>Python</code> <code>Shell</code> <code>CLI</code> · <a href="https://ayhanx-agent.ayhandevlopper.kdns.fr/">Docs</a>
+      Terminal and web AI client for cloud and local LLMs, with streaming chat and agent mode.<br><br>
+      <code>Python · Shell · AI</code>
     </td>
     <td width="50%" valign="top">
-      <b>🎨 <a href="https://ayhanmansur.github.io/Font-Generator-CyberpunkTerminal/">Terminal Font Generator</a></b><br><br>
-      Web font generator with a cyberpunk, terminal-inspired interface.<br><br>
-      <code>Frontend</code> <code>Web</code>
+      <b>💬 <a href="https://github.com/AyhanMansur/AyhanX-Chat">AyhanX-Chat</a></b><br><br>
+      Self-hosted chat platform for a VPS or Railway.<br><br>
+      <code>Web · Self-hosted</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>📊 <a href="https://github.com/AyhanMansur/AyhanX-Aura">AyhanX-Aura</a></b><br><br>
+      Persian freelancer finance dashboard with Jalali calendar and server sync.<br><br>
+      <code>JavaScript · Dashboard</code>
+    </td>
+    <td width="50%" valign="top">
+      <b>📥 <a href="https://github.com/AyhanMansur/AyhanX-Downlowder">AyhanX-Downloader</a></b><br><br>
+      Browser-based media downloader.<br><br>
+      <code>Web · Media</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>📦 <a href="https://github.com/AyhanMansur/downwib">Downwib Store</a></b><br><br>
+      App download hub for Mac, Windows and Linux.<br><br>
+      <code>HTML · Web</code>
+    </td>
+    <td width="50%" valign="top">
+      <b>🎨 <a href="https://github.com/AyhanMansur/Font-Injector">Font Injector</a></b><br><br>
+      Cyberpunk terminal-style font generator.<br><br>
+      <code>HTML · Web</code>
     </td>
   </tr>
 </table>
